@@ -178,6 +178,9 @@
       }
     }).then(function () {
       return M.req('POST', '/rest/v1/rpc/submit_booking', { p_ref: rec.ref, p_token: token, p_data: rec });
+    }).then(function (r) {
+      try { if (window.gtag) window.gtag('event', 'generate_lead', { currency: 'PHP', value: Number(rec.quote || rec.total || 0) || undefined }); } catch (e) {}
+      return r;
     });
   };
   var outbox = {
