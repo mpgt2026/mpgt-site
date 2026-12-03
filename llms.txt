@@ -1,16 +1,40 @@
 # Manila Pampanga Go Taxi
 
-> Private car with driver (not self-drive) serving Pampanga, Metro Manila and destinations across Luzon, Philippines.
+> Private car with driver (not self-drive) serving Pampanga, Metro Manila and destinations across Luzon, Philippines. Book online in English, Chinese or Korean.
 
-- Services: airport transfers (NAIA, Clark), Pampanga to Metro Manila, out-of-town trips, whole-day service.
-- Fixed fares: Pampanga to Metro Manila. Other routes: request a quotation.
-- Contact: WhatsApp and Viber +639345986176, KakaoTalk 09853900002, email manilapampangagotaxi@gmail.com
-- Languages on the website: English, Chinese, Korean
+## Key facts
+- Business: Manila Pampanga Go Taxi, a private car with driver service (not self-drive, not a rental). Based in Pampanga, Philippines.
+- Serves: Pampanga (including Angeles City and Clark), Metro Manila (including NAIA), and destinations across Luzon such as Baguio, Tagaytay, Batangas, Cavite, Laguna, La Union, Pangasinan, Zambales and Bataan.
+- Services: airport transfers (NAIA and Clark), Pampanga to Metro Manila and back, out-of-town trips, round trips and whole-day private car service.
+- Vehicles: sedan, MPV/SUV/AUV (for example Mitsubishi Xpander) and van, always with a professional driver. Vehicle assigned subject to availability.
+- Pricing: all trips are priced by quotation (free). Send pickup, destination, date and vehicle type and we reply with a quotation.
+- How to book: request online at https://www.manilapampangagotaxi.com/book, receive a free quotation and confirmation, pay by bank transfer (BDO, InstaPay), GCash, Maya, PayPal or cash on the day, then track the booking at https://www.manilapampangagotaxi.com/track.
+- Contact: WhatsApp and Viber +639345986176, KakaoTalk 09853900002, email manilapampangagotaxi@gmail.com, Facebook page https://www.facebook.com/profile.php?id=61563234841462
+- Languages: the website and support are available in English, Chinese (中文) and Korean (한국어).
 
 ## Main pages
-- [Home](/)
-- [Popular routes and places to visit](/routes)
-- [Book a ride](/book)
-- [FAQ](/faq)
-- [Booking terms](/terms)
-- [Privacy policy](/privacy)
+- [Home](https://www.manilapampangagotaxi.com/): overview, services and gallery
+- [Popular routes and places to visit](https://www.manilapampangagotaxi.com/routes)
+- [Book a ride](https://www.manilapampangagotaxi.com/book)
+- [FAQ](https://www.manilapampangagotaxi.com/faq)
+- [Booking terms](https://www.manilapampangagotaxi.com/terms)
+- [Privacy policy](https://www.manilapampangagotaxi.com/privacy)
+
+## Route pages
+- [Pampanga to Manila Private Car with Driver](https://www.manilapampangagotaxi.com/routes/pampanga-to-metro-manila): Private car with driver from Pampanga to Metro Manila and back, NAIA included. Free quotation, door-to-door pickup. Book online in minutes.
+- [NAIA & Clark Airport Transfer with Private Driver](https://www.manilapampangagotaxi.com/routes/naia-clark-airport-transfer): Private airport pickup and drop-off at NAIA and Clark (CRK) with a professional driver. Share your flight details and we plan the transfer around your arrival.
+- [Manila to Baguio Private Car with Driver](https://www.manilapampangagotaxi.com/routes/manila-to-baguio): Private car with driver from Manila or Pampanga to Baguio City. Comfortable sedan or MPV for families and groups. Request your quotation online.
+- [Manila to Tagaytay Private Car with Driver](https://www.manilapampangagotaxi.com/routes/manila-to-tagaytay): Hire a private car with driver from Metro Manila to Tagaytay for a day trip or one-way transfer. Flexible pickup, quotation after you submit your trip.
+- [Manila to Batangas Port Private Car with Driver](https://www.manilapampangagotaxi.com/routes/manila-to-batangas): Private transfer between Metro Manila and Batangas City or the port, planned around your ferry schedule. Sedan or MPV with an experienced driver.
+- [Pampanga to Tagaytay Private Car with Driver](https://www.manilapampangagotaxi.com/routes/pampanga-to-tagaytay): Private car with driver from Angeles, Clark and Pampanga to Tagaytay. One-way, return or sightseeing trips with a quotation that fits your plan.
+- [Manila to Clark Airport Private Car with Driver](https://www.manilapampangagotaxi.com/routes/manila-to-clark-airport): Private car with driver between Metro Manila and Clark International Airport (CRK). Flight-timed pickup, luggage-friendly vehicles, request a quotation online.
+- [NAIA to Pampanga Private Car with Driver](https://www.manilapampangagotaxi.com/routes/naia-to-pampanga): Private airport transfer from NAIA Terminals 1, 2, 3 and 4 to Angeles, Clark and Pampanga, or back. Driver waits for your flight. Book online.
+- [Manila to La Union Private Car with Driver](https://www.manilapampangagotaxi.com/routes/manila-to-la-union): Private ride with driver from Metro Manila or Pampanga to La Union, San Juan and the surf beaches. Comfortable vehicles for groups. Get a quotation.
+- [Manila to Laguna Private Car with Driver](https://www.manilapampangagotaxi.com/routes/manila-to-laguna): Private car with driver between Metro Manila and Laguna for family visits, business or weekend trips. Share your address and get a personal quotation.
+- [Manila to Cavite Private Car with Driver](https://www.manilapampangagotaxi.com/routes/manila-to-cavite): Private ride with driver between Metro Manila and Cavite, home, office, hotel or event. Flexible pickup details and a quotation after review.
+- [Manila to Zambales & Subic Private Car with Driver](https://www.manilapampangagotaxi.com/routes/manila-to-zambales): Private car with driver from Metro Manila or Pampanga to Subic, Zambales beaches and farther north. Plan your coastal trip with a custom quotation.
+- [Manila to Pangasinan Private Car with Driver](https://www.manilapampangagotaxi.com/routes/manila-to-pangasinan): Private car with driver to Dagupan, Urdaneta, Alaminos and Hundred Islands from Metro Manila or Pampanga. Personalized quotation for your route.
+- [Manila to Dingalan, Aurora Private Car with Driver](https://www.manilapampangagotaxi.com/routes/manila-to-dingalan): Private transportation with a driver from Metro Manila or Pampanga to Dingalan, Aurora. Tell us your schedule and group size for a custom quotation.
+
+## Full text version
+- [llms-full.txt](https://www.manilapampangagotaxi.com/llms-full.txt)

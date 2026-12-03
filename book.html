@@ -7,7 +7,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Book a Private Car with Driver | Manila Pampanga Go Taxi</title>
-<meta name="description" content="Request a quotation or book a fixed-fare private car with a driver in Pampanga, Metro Manila and across Luzon. Choose your vehicle and pay online or by your preferred method.">
+<meta name="description" content="Request a free quotation for a private car with a driver in Pampanga, Metro Manila and across Luzon. Choose your vehicle and pay online or by your preferred method.">
 <meta name="theme-color" content="#102A43">
 <link rel="icon" type="image/png" href="/assets/69fafbe15d88b8ca53de7f08169a767b.png">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -18,10 +18,10 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Manila Pampanga Go Taxi">
 <meta property="og:title" content="Book a Private Car with Driver | Manila Pampanga Go Taxi">
-<meta property="og:description" content="Request a quotation or book a fixed-fare private car with a driver in Pampanga, Metro Manila and across Luzon. Choose your vehicle and pay online or by your preferred method.">
+<meta property="og:description" content="Request a free quotation for a private car with a driver in Pampanga, Metro Manila and across Luzon. Choose your vehicle and pay online or by your preferred method.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Book a Private Car with Driver | Manila Pampanga Go Taxi">
-<meta name="twitter:description" content="Request a quotation or book a fixed-fare private car with a driver in Pampanga, Metro Manila and across Luzon. Choose your vehicle and pay online or by your preferred method.">
+<meta name="twitter:description" content="Request a free quotation for a private car with a driver in Pampanga, Metro Manila and across Luzon. Choose your vehicle and pay online or by your preferred method.">
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18602427924');gtag('config','G-Q09958C5SX');(function(){var d=0;function g(){if(d)return;d=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=AW-18602427924';document.head.appendChild(s)}['pointerdown','keydown','scroll','touchstart'].forEach(function(e){addEventListener(e,g,{once:true,passive:true})});addEventListener('load',function(){setTimeout(g,7000)})})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.manilapampangagotaxi.com/"}, {"@type": "ListItem", "position": 2, "name": "Book a Private Car with Driver", "item": "https://www.manilapampangagotaxi.com/book"}]}</script>
 <script defer src="/mpgt-sb.js?v=656cc2f7"></script>
@@ -218,15 +218,6 @@ header>nav[aria-label="Main"] a{flex:none;white-space:nowrap;padding:8px 0 !impo
                       <button type="button" onClick="{{ ro.pick }}" aria-pressed="{{ ro.on }}" style="{{ ro.style }}">{{ ro.label }}</button>
                     </template>
                   </div>
-                  <template data-sc="if" value="{{ suggestFixed }}" hint-placeholder-val="{{ false }}">
-                    <div style="margin:12px 0 0;padding:12px 16px;border-left:3px solid #102A43;background:#EDE7D6;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px">
-                      <p style="margin:0;flex:1 1 220px;font-size:14px;line-height:1.55;color:#102A43"><strong>This route has a fixed fare.</strong> No quotation needed. You can choose your vehicle, fill in your details and pay.</p>
-                      <button type="button" onClick="{{ useFixed }}" class="route-btn" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:0;border-radius:2px;background:#102A43;color:#C9A66B;font:inherit;font-weight:700;font-size:14px;cursor:pointer">Use fixed fare</button>
-                    </div>
-                  </template>
-                  <template data-sc="if" value="{{ isRouteFixed }}" hint-placeholder-val="{{ false }}">
-                    <p style="margin:12px 0 0;padding:12px 16px;border-left:3px solid #C9A66B;background:#F6EBD3;font-size:14px;line-height:1.55;color:#4A3B16"><strong>Fixed fare route.</strong> No quotation needed for Sedan and MPV / SUV / AUV. Choose your vehicle, fill in your booking details and pay to confirm your ride. Van rental is by quotation.</p>
-                  </template>
                 </fieldset>
                 <template data-sc="if" value="{{ showTripType }}" hint-placeholder-val="{{ true }}">
                 <fieldset style="margin:0;padding:0;border:0;min-width:0">
@@ -454,11 +445,6 @@ header>nav[aria-label="Main"] a{flex:none;white-space:nowrap;padding:8px 0 !impo
                 <template data-sc="if" value="{{ isVanQuote }}" hint-placeholder-val="{{ false }}">
                 <div style="padding:14px 16px;border-radius:2px;background:#F6EBD3;border:1px solid #E3CFA4">
                   <p style="margin:0;font-size:13px;line-height:1.55;color:#4A3B16"><strong>Van rental is by quotation.</strong> Send us your details and we will reply with your fare. No payment is needed to request it.</p>
-                </div>
-                </template>
-                <template data-sc="if" value="{{ isFixed }}" hint-placeholder-val="{{ false }}">
-                <div style="padding:14px 16px;border-radius:2px;background:#F6EBD3;border:1px solid #E3CFA4">
-                  <p style="margin:0;font-size:13px;line-height:1.55;color:#4A3B16"><strong>Fixed fare.</strong> Your fare for this route is shown on the right. You choose how to pay on the next step. Tolls, parking and any extra stops are confirmed with you before the trip.</p>
                 </div>
                 </template>
 
@@ -738,7 +724,7 @@ header>nav[aria-label="Main"] a{flex:none;white-space:nowrap;padding:8px 0 !impo
         <p style="margin:0">Submitting the website form or sending a WhatsApp message is not a confirmed reservation. We review your route, date, passengers, luggage, vehicle preference and availability, then communicate the proposed fare and trip details. A booking is confirmed only after Manila Pampanga Go Taxi explicitly confirms acceptance with you.</p>
 
         <h2 style="font-family:'Cormorant Garamond',Georgia,serif;margin:36px 0 10px;font-size:28px;font-weight:600;color:#102A43">Prices and inclusions</h2>
-        <p style="margin:0">Published popular-route fares are indicative one-way estimates, not guaranteed prices for every pickup or destination. Your final quotation will specify the route, vehicle category and any applicable tolls, parking, waiting time, additional stops, special pickup requirements or other charges. Please review and agree to the full quotation before confirming.</p>
+        <p style="margin:0">All fares are quoted individually for your pickup, destination, date and vehicle. Your final quotation will specify the route, vehicle category and any applicable tolls, parking, waiting time, additional stops, special pickup requirements or other charges. Please review and agree to the full quotation before confirming.</p>
 
         <h2 style="font-family:'Cormorant Garamond',Georgia,serif;margin:36px 0 10px;font-size:28px;font-weight:600;color:#102A43">Schedule and changes</h2>
         <p style="margin:0">Advance booking is recommended. Same-day and urgent trips depend on availability. Please notify us as early as possible if pickup details, passenger count, route, travel date or time change; a revised quote or different vehicle may be required.</p>
@@ -891,7 +877,7 @@ const tripLabel = tripDefs.find((t) => t.id === s.trip).label;
 const vehicleLabel = vehicleDefs.find((v) => v.id === s.vehicle).label;
 const modelName = (modelDefs.find((d) => d.id === selModel) || {}).name || 'To be assigned';
 
-const routeFixed = s.routeKind !== 'custom';
+const routeFixed = false;  // all routes are by quotation
 const vanQuote = routeFixed && s.vehicle === 'van';
 const fixed = routeFixed && !vanQuote;
 const FARES_DEFAULT = { sedan: 5500, mpv: 5800 };
@@ -955,7 +941,7 @@ const routeDefs = [{ id: 'custom', label: 'Custom route (quotation)' }, { id: 'p
 const routeOpts = routeDefs.map((r) => ({ ...r, on: s.routeKind === r.id, style: s.routeKind === r.id ? on : off, pick: () => this.setState({ routeKind: r.id, trip: r.id === 'custom' ? s.trip : 'oneway', payMethod: '', receipt: '', receiptSent: false, confirmed: false, submitted: false }) }));
 const PAMP = /pampanga|clark|angeles|san fernando|mabalacat|apalit|guagua|arayat/i;
 const MNL = /manila|makati|naia|quezon|pasay|taguig|bgc|bonifacio|mandaluyong|pasig|para[nñ]aque|caloocan|ortigas|mnl/i;
-const guess = s.routeKind !== 'custom' ? '' : (PAMP.test(pickup) && MNL.test(dest) ? 'pm' : (MNL.test(pickup) && PAMP.test(dest) ? 'mp' : ''));
+const guess = '';
 const pickupPh = s.routeKind === 'pm' ? 'Address in Pampanga' : s.routeKind === 'mp' ? 'Address in Metro Manila' : 'Airport, hotel or address';
 const destPh = s.routeKind === 'pm' ? 'Address in Metro Manila' : s.routeKind === 'mp' ? 'Address in Pampanga' : 'Where are you going?';
 const areaP = s.routeKind === 'pm' ? ' (Pampanga Area)' : s.routeKind === 'mp' ? ' (Metro Manila Area)' : '';
