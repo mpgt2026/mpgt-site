@@ -403,7 +403,7 @@ header>nav[aria-label="Main"] a{flex:none;white-space:nowrap;padding:8px 0 !impo
       <p style="margin:14px 0 0;max-width:62ch;font-size:16px;line-height:1.7;color:#D9E1EA">A few moments from real trips with our guests, from Metro Manila and Pampanga to the rest of Luzon.</p>
       <div class="gl-grid" style="margin-top:36px">
         <template data-sc="for" list="{{ gallery }}" as="g" hint-placeholder-count="4">
-          <button type="button" class="gl-tile" onClick="{{ g.open }}" aria-label="{{ g.aria }}"><img src="{{ g.src }}" alt="{{ g.alt }}" loading="lazy"><span class="cap">{{ g.cap }}</span></button>
+          <button type="button" class="gl-tile" onClick="{{ g.open }}" aria-label="{{ g.aria }}"><img src="{{ g.src }}" width="{{ g.w }}" height="{{ g.h }}" alt="{{ g.alt }}" loading="lazy" decoding="async"><span class="cap">{{ g.cap }}</span></button>
         </template>
       </div>
       <a href="https://www.facebook.com/profile.php?id=61563234841462" target="_blank" rel="noopener" style="margin-top:28px;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border:1px solid rgba(201,166,107,.7);border-radius:2px;color:#E6CC96;font-size:15px;font-weight:600">See more on Facebook <span aria-hidden="true">&rarr;</span></a>
@@ -637,16 +637,16 @@ if (adm && Array.isArray(adm.destinations)) places = adm.destinations.filter((d)
 
 const s = this.state;
 const GAL = [
-{ src: '/assets/e6128d258e65e906a65ccd6d96393053.jpg', alt: 'White Mitsubishi Xpander parked near wind turbines', cap: 'Windmill viewpoint' },
-{ src: '/assets/8e91964cc5100f9f61c1b03294e4f725.jpg', alt: 'White Mitsubishi Xpander parked among coconut palms', cap: 'Beachside coconut grove' },
-{ src: '/assets/8ddb29571f6db8b3a0a224dc929fd1ca.jpg', alt: 'White Mitsubishi Xpander at a hotel entrance in Clark', cap: 'Hotel pickup, Clark' },
-{ src: '/assets/f351b608f6c661006ed97710cfd82a3b.jpg', alt: 'White Mitsubishi Xpander on a road with a volcano in the distance', cap: 'Volcano-view road trip' },
-{ src: '/assets/84968e38d01feb2bf06fe45705148d54.jpg', alt: 'Dark grey Mitsubishi Xpander with the tailgate open at Clark Airport arrivals', cap: 'Clark Airport pickup' },
-{ src: '/assets/a291e289dc459b30536e38c8827c1fd8.jpg', alt: 'White Mitsubishi Xpander parked outside a house in Baguio', cap: 'Baguio pickup' },
-{ src: '/assets/851023a2385b4d87f83b39a2bdeac868.jpg', alt: 'Dark grey Mitsubishi Xpander at the entrance of Century Hotel', cap: 'Hotel drop-off' },
-{ src: '/assets/2fd8cf25d58c677a94ccf44f8b1ea056.jpg', alt: 'Luggage ready to load into a Mitsubishi Xpander at Clark Airport', cap: 'Airport arrivals, luggage ready' }
+{ src: '/assets/e6128d258e65e906a65ccd6d96393053.jpg', w: 900, h: 1200, alt: 'White Mitsubishi Xpander parked near wind turbines', cap: 'Windmill viewpoint' },
+{ src: '/assets/8e91964cc5100f9f61c1b03294e4f725.jpg', w: 900, h: 1200, alt: 'White Mitsubishi Xpander parked among coconut palms', cap: 'Beachside coconut grove' },
+{ src: '/assets/8ddb29571f6db8b3a0a224dc929fd1ca.jpg', w: 900, h: 1200, alt: 'White Mitsubishi Xpander at a hotel entrance in Clark', cap: 'Hotel pickup, Clark' },
+{ src: '/assets/f351b608f6c661006ed97710cfd82a3b.jpg', w: 900, h: 1200, alt: 'White Mitsubishi Xpander on a road with a volcano in the distance', cap: 'Volcano-view road trip' },
+{ src: '/assets/84968e38d01feb2bf06fe45705148d54.jpg', w: 900, h: 675, alt: 'Dark grey Mitsubishi Xpander with the tailgate open at Clark Airport arrivals', cap: 'Clark Airport pickup' },
+{ src: '/assets/a291e289dc459b30536e38c8827c1fd8.jpg', w: 900, h: 975, alt: 'White Mitsubishi Xpander parked outside a house in Baguio', cap: 'Baguio pickup' },
+{ src: '/assets/851023a2385b4d87f83b39a2bdeac868.jpg', w: 900, h: 675, alt: 'Dark grey Mitsubishi Xpander at the entrance of Century Hotel', cap: 'Hotel drop-off' },
+{ src: '/assets/2fd8cf25d58c677a94ccf44f8b1ea056.jpg', w: 900, h: 675, alt: 'Luggage ready to load into a Mitsubishi Xpander at Clark Airport', cap: 'Airport arrivals, luggage ready' }
 ];
-const gallery = GAL.map((g, i) => ({ src: g.src, alt: g.alt, cap: g.cap, aria: 'Open photo: ' + g.cap, open: () => this.setState({ lb: i }) }));
+const gallery = GAL.map((g, i) => ({ src: g.src, w: g.w, h: g.h, alt: g.alt, cap: g.cap, aria: 'Open photo: ' + g.cap, open: () => this.setState({ lb: i }) }));
 const approved = s.rv.filter((r) => r && r.status === 'approved' && r.rating >= 1);
 const count = approved.length;
 const sum = approved.reduce((a, r) => a + Number(r.rating), 0);

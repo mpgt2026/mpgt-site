@@ -159,9 +159,9 @@
       });
       var hadBookings = cur.bookings !== undefined;
       if (changed || hadBookings) lset('mpgt.admin.v1', JSON.stringify(next));
-      if (changed && (window.performance && performance.now() < 8000)) {
-        var last = 0; try { last = Number(sessionStorage.getItem('mpgt.cfg.rl')) || 0; } catch (e) {}
-        if (Date.now() - last > 15000) { try { sessionStorage.setItem('mpgt.cfg.rl', String(Date.now())); } catch (e) {} location.reload(); }
+      if (changed) {
+        // re-draw the page in place with the fresh settings (a reload would download everything twice)
+        if (window.__dc && window.__dc.forceUpdate) { try { window.__dc.forceUpdate(); } catch (e) {} }
       }
     }).catch(function () {});
   }

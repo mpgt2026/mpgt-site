@@ -271,6 +271,7 @@
       cbs.forEach(function (c) { try { c(); } catch (e) {} });
     };
     window.addEventListener('pagehide', function () { try { if (inst.componentWillUnmount) inst.componentWillUnmount(); } catch (e) {} });
+    window.__dc = inst;
     inst._render();
 
     /* canonical link from the address the site is served on */
