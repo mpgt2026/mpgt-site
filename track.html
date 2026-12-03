@@ -11,8 +11,7 @@
 <meta name="theme-color" content="#102A43">
 <link rel="icon" type="image/png" href="/assets/69fafbe15d88b8ca53de7f08169a767b.png">
 <meta name="robots" content="noindex, nofollow">
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18602427924"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18602427924');gtag('config','G-Q09958C5SX');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18602427924');gtag('config','G-Q09958C5SX');(function(){var d=0;function g(){if(d)return;d=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=AW-18602427924';document.head.appendChild(s)}['pointerdown','keydown','scroll','touchstart'].forEach(function(e){addEventListener(e,g,{once:true,passive:true})});addEventListener('load',function(){setTimeout(g,4000)})})();</script>
 <script defer src="/mpgt-sb.js"></script>
 <script defer src="/dc.js"></script>
 <script>(function(){var l='en';try{l=localStorage.getItem('mpgt-lang')||'en'}catch(e){}var d=0;function ld(){if(d)return;d=1;var s=document.createElement('script');s.src='/i18n.js';document.head.appendChild(s)}if(l!=='en'){ld()}else{addEventListener('load',function(){setTimeout(ld,1500)});document.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('.lang-bar'))ld()},true);document.addEventListener('focusin',function(e){if(e.target.closest&&e.target.closest('.lang-bar'))ld()},true)}})();</script>
@@ -38,13 +37,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <div style="min-height:100vh;display:flex;flex-direction:column;overflow-x:clip">
   <header style="background:#FFFFFF;padding:12px 24px;border-bottom:1px solid #C9A66B;display:flex;align-items:center;justify-content:space-between;gap:16px">
     <a href="/" aria-label="Manila Pampanga Go Taxi home" style="display:flex;align-items:center"><img width="520" height="175" src="/assets/69fafbe15d88b8ca53de7f08169a767b.png" alt="Manila Pampanga Go Taxi" style="height:52px;width:auto;max-width:100%"></a>
-    <span style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8F6B2E">Track booking</span>
+    <span style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#7A5A22">Track booking</span>
   </header>
 
   <main style="flex:1;padding:48px 16px 64px;box-sizing:border-box">
     <div style="max-width:600px;margin:0 auto">
       <section aria-label="Track my booking" style="background:#FFFFFF;border:1px solid #E3DCCB;border-top:3px solid #C9A66B;border-radius:4px;padding:32px 28px">
-        <p style="margin:0;font-size:11.5px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#8F6B2E">Booking status</p>
+        <p style="margin:0;font-size:11.5px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#7A5A22">Booking status</p>
         <h1 style="margin:10px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:40px;line-height:1.1">Track my booking</h1>
         <p style="margin:14px 0 0;font-size:15px;line-height:1.65;color:#4A5D70">Enter your booking number and the email or phone number you booked with.</p>
         <form onSubmit="{{ submit }}" novalidate style="margin-top:22px;display:flex;flex-direction:column;gap:16px">
@@ -57,7 +56,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
       <template data-sc="if" value="{{ hasRes }}" hint-placeholder-val="{{ false }}">
         <section role="status" aria-live="polite" style="margin-top:20px;background:#FFFFFF;border:1px solid #E3DCCB;border-top:3px solid {{ accent }};border-radius:4px;padding:28px">
-          <p style="margin:0;font-size:11.5px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#8F6B2E">{{ r.ref }}</p>
+          <p style="margin:0;font-size:11.5px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#7A5A22">{{ r.ref }}</p>
           <p style="margin:10px 0 0"><span style="display:inline-block;padding:7px 14px;border-radius:2px;background:{{ accent }};color:#FFFFFF;font-weight:700;font-size:14px;letter-spacing:.04em">{{ statusLabel }}</span></p>
 
           <template data-sc="if" value="{{ sNew }}" hint-placeholder-val="{{ false }}"><p class="tk-msg">We received your request. We will review it and message you soon.</p></template>
@@ -83,7 +82,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
         </section>
       </template>
       <p style="margin:18px 4px 0;font-size:13.5px;line-height:1.6;color:#4A5D70">Need help? Message us on WhatsApp or Viber at +63 934 598 6176, or KakaoTalk at 0985 390 0002, and quote your booking number.</p>
-      <a href="/" style="display:inline-block;margin:10px 4px 0;font-size:14px;font-weight:600;color:#8F6B2E">&larr; Back to website</a>
+      <a href="/" style="display:inline-block;margin:10px 4px 0;font-size:14px;font-weight:600;color:#7A5A22">&larr; Back to website</a>
     </div>
   </main>
 </div>
@@ -99,7 +98,7 @@ const s = this.state;
 const r = s.res || {};
 const st = r.status || '';
 const LBL = { new: 'Received', quoted: 'Quote sent', rebooking: 'Rebooking requested', confirmed: 'Confirmed', completed: 'Completed', rejected: 'Not accepted' };
-const COL = { new: '#4A5D70', quoted: '#102A43', rebooking: '#8F6B2E', confirmed: '#2F7D4F', completed: '#2F7D4F', rejected: '#B3261E' };
+const COL = { new: '#4A5D70', quoted: '#102A43', rebooking: '#7A5A22', confirmed: '#2F7D4F', completed: '#2F7D4F', rejected: '#B3261E' };
 const WHY = { v: 'The vehicle you requested was not available.', d: 'We are not available on your travel date.', g: 'We are not available on your date range.', o: '' };
 let when = r.date || '';
 try { const p = String(r.date).split('-'); when = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])).toLocaleDateString('en-PH', { weekday: 'short', month: 'long', day: 'numeric', year: 'numeric' }); } catch (e) {}

@@ -127,7 +127,7 @@ a[style*="background:#C9A66B"]:hover,button[style*="background:#C9A66B"]:hover,a
   <main style="flex:1 1 640px;min-width:0;padding:32px 40px 64px;box-sizing:border-box">
     <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;border-bottom:1px solid #C9A66B;padding-bottom:20px">
       <div>
-        <p style="margin:0;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#8F6B2E">{{ eyebrow }}</p>
+        <p style="margin:0;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#7A5A22">{{ eyebrow }}</p>
         <h1 style="margin:6px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:46px;line-height:1.05">{{ heading }}</h1>
       </div>
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px"><p style="margin:0;font-size:13px;color:#4A5D70">{{ todayLabel }}</p><button type="button" onClick="{{ checkInbox }}" style="min-height:36px;padding:0 14px;border-radius:2px;border:1px solid #D8CFBA;background:#FFFFFF;color:#102A43;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer">Check for new requests</button></div>
@@ -161,10 +161,10 @@ a[style*="background:#C9A66B"]:hover,button[style*="background:#C9A66B"]:hover,a
           <template data-sc="for" list="{{ rows }}" as="b" hint-placeholder-count="3">
             <article style="{{ b.cardStyle }}">
               <button type="button" class="row-btn" onClick="{{ b.toggle }}" aria-expanded="{{ b.isOpen }}" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;width:100%;box-sizing:border-box;padding:16px 20px;background:transparent;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer">
-                <span style="flex:0 0 96px;font-size:12px;font-weight:600;letter-spacing:.08em;color:#8F6B2E">{{ b.ref }}<template data-sc="if" value="{{ b.hasReceipt }}" hint-placeholder-val="{{ false }}"><span style="display:block;margin-top:3px;font-size:10px;letter-spacing:.12em;color:#2F7D4F">RECEIPT</span></template></span>
+                <span style="flex:0 0 96px;font-size:12px;font-weight:600;letter-spacing:.08em;color:#7A5A22">{{ b.ref }}<template data-sc="if" value="{{ b.hasReceipt }}" hint-placeholder-val="{{ false }}"><span style="display:block;margin-top:3px;font-size:10px;letter-spacing:.12em;color:#2F7D4F">RECEIPT</span></template></span>
                 <span style="flex:1 1 200px;min-width:0"><span style="display:block;font-weight:600;font-size:15px">{{ b.name }}</span><span style="display:block;margin-top:2px;font-size:13px;color:#4A5D70">{{ b.route }}</span></span>
                 <span style="flex:1 1 150px;min-width:0"><span style="display:block;font-size:14px">{{ b.when }}</span><span style="display:block;margin-top:2px;font-size:13px;color:#4A5D70">{{ b.vehicle }} &middot; {{ b.pax }} pax</span></span>
-                <span style="flex:0 0 130px;text-align:right"><span class="amt" style="display:block;font-size:16px">{{ b.quoteText }}</span><span style="display:block;margin-top:3px;font-size:11px;font-weight:600;letter-spacing:.02em;color:#8F6B2E">{{ b.payChip }}</span></span>
+                <span style="flex:0 0 130px;text-align:right"><span class="amt" style="display:block;font-size:16px">{{ b.quoteText }}</span><span style="display:block;margin-top:3px;font-size:11px;font-weight:600;letter-spacing:.02em;color:#7A5A22">{{ b.payChip }}</span></span>
                 <span style="{{ b.badgeStyle }}">{{ b.statusLabel }}</span>
               </button>
               <template data-sc="if" value="{{ b.isOpen }}" hint-placeholder-val="{{ false }}">
@@ -178,7 +178,7 @@ a[style*="background:#C9A66B"]:hover,button[style*="background:#C9A66B"]:hover,a
                     <dt class="lbl">Requested</dt><dd style="margin:0">{{ b.vehicle }}</dd>
                     <dt class="lbl">Pay by</dt><dd style="margin:0">{{ b.payPref }}</dd>
                     <dt class="lbl">Payment</dt><dd style="margin:0">{{ b.payState }}</dd>
-                    <template data-sc="if" value="{{ b.hasReceipt }}" hint-placeholder-val="{{ false }}"><dt class="lbl">Proof of payment</dt><dd style="margin:0;display:flex;flex-direction:column;gap:8px;align-items:flex-start"><span style="color:#2B3F55;overflow-wrap:anywhere">{{ b.rcptName }}</span><template data-sc="if" value="{{ b.rcptLoading }}" hint-placeholder-val="{{ false }}"><span style="color:#4A5D70">Loading the receipt&hellip;</span></template><template data-sc="if" value="{{ b.rcptFailed }}" hint-placeholder-val="{{ false }}"><span style="color:#8A1F18">The receipt could not be opened. Please refresh and try again.</span></template><template data-sc="if" value="{{ b.rcptImgShow }}" hint-placeholder-val="{{ false }}"><a href="{{ b.rcptUrl }}" target="_blank" rel="noopener"><img src="{{ b.rcptUrl }}" alt="Payment receipt uploaded by the client" style="display:block;max-width:100%;max-height:380px;border:1px solid #D8CFBA;border-radius:2px;background:#FFFFFF" loading="lazy" decoding="async"></a></template><template data-sc="if" value="{{ b.rcptReady }}" hint-placeholder-val="{{ false }}"><a href="{{ b.rcptUrl }}" target="_blank" rel="noopener" style="color:#8F6B2E;font-weight:600;text-decoration:underline">Open full size in a new tab</a></template></dd></template>
+                    <template data-sc="if" value="{{ b.hasReceipt }}" hint-placeholder-val="{{ false }}"><dt class="lbl">Proof of payment</dt><dd style="margin:0;display:flex;flex-direction:column;gap:8px;align-items:flex-start"><span style="color:#2B3F55;overflow-wrap:anywhere">{{ b.rcptName }}</span><template data-sc="if" value="{{ b.rcptLoading }}" hint-placeholder-val="{{ false }}"><span style="color:#4A5D70">Loading the receipt&hellip;</span></template><template data-sc="if" value="{{ b.rcptFailed }}" hint-placeholder-val="{{ false }}"><span style="color:#8A1F18">The receipt could not be opened. Please refresh and try again.</span></template><template data-sc="if" value="{{ b.rcptImgShow }}" hint-placeholder-val="{{ false }}"><a href="{{ b.rcptUrl }}" target="_blank" rel="noopener"><img src="{{ b.rcptUrl }}" alt="Payment receipt uploaded by the client" style="display:block;max-width:100%;max-height:380px;border:1px solid #D8CFBA;border-radius:2px;background:#FFFFFF" loading="lazy" decoding="async"></a></template><template data-sc="if" value="{{ b.rcptReady }}" hint-placeholder-val="{{ false }}"><a href="{{ b.rcptUrl }}" target="_blank" rel="noopener" style="color:#7A5A22;font-weight:600;text-decoration:underline">Open full size in a new tab</a></template></dd></template>
                     <template data-sc="if" value="{{ b.rebooked }}" hint-placeholder-val="{{ false }}"><dt class="lbl">Rebooked</dt><dd style="margin:0">From {{ b.origWhen }}</dd></template>
                     <dt class="lbl">Notes</dt><dd style="margin:0;color:#2B3F55">{{ b.notes }}</dd>
                   </dl>
@@ -206,7 +206,7 @@ a[style*="background:#C9A66B"]:hover,button[style*="background:#C9A66B"]:hover,a
                     <div style="display:flex;flex-direction:column;gap:12px">
                       <template data-sc="if" value="{{ b.showAssign }}" hint-placeholder-val="{{ true }}">
                         <div style="padding:16px;border:1px solid #E3DCCB;border-radius:4px;background:#FFFFFF;display:flex;flex-direction:column;gap:14px">
-                          <p class="lbl" style="margin:0;color:#8F6B2E">Driver, car and rates</p>
+                          <p class="lbl" style="margin:0;color:#7A5A22">Driver, car and rates</p>
                           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
                             <div style="display:flex;flex-direction:column;gap:6px;min-width:0"><label class="lbl" for="{{ b.fDriver }}">Driver's name</label><input class="fld" id="{{ b.fDriver }}" type="text" autocomplete="off" placeholder="e.g. Juan Dela Cruz" value="{{ b.driver }}" onChange="{{ b.setDriver }}"></div>
                             <div style="display:flex;flex-direction:column;gap:6px;min-width:0"><label class="lbl" for="{{ b.fCar }}">Car</label><input class="fld" id="{{ b.fCar }}" type="text" autocomplete="off" placeholder="e.g. White Toyota Innova" value="{{ b.car }}" onChange="{{ b.setCar }}"></div>
@@ -276,7 +276,7 @@ a[style*="background:#C9A66B"]:hover,button[style*="background:#C9A66B"]:hover,a
                       <div style="display:flex;flex-direction:column;gap:8px">
                         <template data-sc="for" list="{{ b.channels }}" as="c" hint-placeholder-count="2">
                           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 12px;background:#FFFFFF;border:1px solid #E3DCCB;border-radius:2px">
-                            <span style="flex:0 0 72px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8F6B2E">{{ c.label }}</span>
+                            <span style="flex:0 0 72px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7A5A22">{{ c.label }}</span>
                             <span style="flex:1 1 140px;min-width:0;font-size:14px;overflow-wrap:anywhere">{{ c.value }}</span>
                             <template data-sc="if" value="{{ c.isLink }}" hint-placeholder-val="{{ true }}">
                               <a href="{{ c.href }}" target="{{ c.target }}" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:40px;box-sizing:border-box;padding:0 18px;border-radius:2px;background:#C9A66B;color:#102A43;font-weight:600;font-size:12.5px">{{ c.action }}</a>
@@ -321,7 +321,7 @@ a[style*="background:#C9A66B"]:hover,button[style*="background:#C9A66B"]:hover,a
                   <div class="cal-day" style="{{ d.cellStyle }}">
                     <button type="button" onClick="{{ d.pick }}" aria-label="{{ d.aria }}" style="{{ d.numStyle }}">{{ d.num }}</button>
                     <template data-sc="for" list="{{ d.chips }}" as="c" hint-placeholder-count="0"><button type="button" class="cal-chip" onClick="{{ c.pick }}" title="{{ c.title }}" style="{{ c.style }}">{{ c.label }}</button></template>
-                    <template data-sc="if" value="{{ d.hasMore }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ d.pick }}" style="border:0;background:transparent;padding:2px 4px;font:inherit;font-size:11.5px;font-weight:600;color:#8F6B2E;text-align:left;cursor:pointer">{{ d.more }}</button></template>
+                    <template data-sc="if" value="{{ d.hasMore }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ d.pick }}" style="border:0;background:transparent;padding:2px 4px;font:inherit;font-size:11.5px;font-weight:600;color:#7A5A22;text-align:left;cursor:pointer">{{ d.more }}</button></template>
                   </div>
                 </template>
               </div>
@@ -460,7 +460,7 @@ a[style*="background:#C9A66B"]:hover,button[style*="background:#C9A66B"]:hover,a
               <div style="aspect-ratio:16/10;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><img src="{{ v.img }}" alt="{{ v.name }}" style="width:100%;height:100%;object-fit:contain;padding:8px;box-sizing:border-box" loading="lazy" decoding="async"></div>
               <div style="padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;border-top:1px solid #E3DCCB;flex:1">
                 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:600;line-height:1.15">{{ v.name }}</span><span class="lbl">{{ v.cat }}</span></div>
-                <p style="margin:0;font-size:13px;font-weight:600;color:#8F6B2E">{{ v.facts }}</p>
+                <p style="margin:0;font-size:13px;font-weight:600;color:#7A5A22">{{ v.facts }}</p>
                 <p style="margin:0;font-size:13px;line-height:1.5;color:#4A5D70">{{ v.desc }}</p>
                 <div style="margin-top:auto;display:flex;flex-direction:column;gap:6px">
                   <label class="lbl" for="{{ v.statusId }}">Status</label>
@@ -1444,12 +1444,12 @@ const img = new Image();
 img.onload = () => {
 let out = reader.result;
 try {
-const max = 900, k = Math.min(1, max / Math.max(img.width, img.height));
+const max = 800, k = Math.min(1, max / Math.max(img.width, img.height));
 const c = document.createElement('canvas');
 c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
 const g = c.getContext('2d');
 g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
-out = c.toDataURL('image/jpeg', 0.82);
+out = c.toDataURL('image/jpeg', 0.7);
 } catch (err) {}
 this.hostImg(out, (u) => this.setState({ destForm: Object.assign({}, this.state.destForm, { img: u }) }));
 };
@@ -1482,7 +1482,7 @@ rvStats: (() => { const rv = s.reviews || []; const ap = rv.filter((r) => r.stat
 reviewRows: (s.reviews || []).map((r) => {
 const st = r.status || 'pending';
 let d = ''; try { d = new Date(r.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); } catch (err) {}
-const col = st === 'approved' ? ['#E7F1EA', '#2F7D4F'] : st === 'hidden' ? ['#ECE7DA', '#4A5D70'] : ['#FBEFD5', '#8F6B2E'];
+const col = st === 'approved' ? ['#E7F1EA', '#2F7D4F'] : st === 'hidden' ? ['#ECE7DA', '#4A5D70'] : ['#FBEFD5', '#7A5A22'];
 return {
 name: r.name, photo: r.photo || '', text: r.text || '(no written review)', meta: [r.trip, d].filter(Boolean).join(' · '),
 stars: '★★★★★'.slice(0, Number(r.rating)) + '☆☆☆☆☆'.slice(0, 5 - Number(r.rating)), label: r.rating + ' out of 5 stars',
@@ -1512,12 +1512,12 @@ const img = new Image();
 img.onload = () => {
 let out = reader.result;
 try {
-const max = 900, k = Math.min(1, max / Math.max(img.width, img.height));
+const max = 800, k = Math.min(1, max / Math.max(img.width, img.height));
 const c = document.createElement('canvas');
 c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
 const g = c.getContext('2d');
 g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
-out = c.toDataURL('image/jpeg', 0.82);
+out = c.toDataURL('image/jpeg', 0.7);
 } catch (err) {}
 this.hostImg(out, (u) => this.setState({ form: Object.assign({}, this.state.form, { img: u }) }));
 };

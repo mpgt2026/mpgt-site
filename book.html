@@ -22,8 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Book a Private Car with Driver | Manila Pampanga Go Taxi">
 <meta name="twitter:description" content="Request a quotation or book a fixed-fare private car with a driver in Pampanga, Metro Manila and across Luzon. Choose your vehicle and pay online or by your preferred method.">
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18602427924"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18602427924');gtag('config','G-Q09958C5SX');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18602427924');gtag('config','G-Q09958C5SX');(function(){var d=0;function g(){if(d)return;d=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=AW-18602427924';document.head.appendChild(s)}['pointerdown','keydown','scroll','touchstart'].forEach(function(e){addEventListener(e,g,{once:true,passive:true})});addEventListener('load',function(){setTimeout(g,4000)})})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.manilapampangagotaxi.com/"}, {"@type": "ListItem", "position": 2, "name": "Book a Private Car with Driver", "item": "https://www.manilapampangagotaxi.com/book"}]}</script>
 <script defer src="/mpgt-sb.js"></script>
 <script defer src="/dc.js"></script>
@@ -152,7 +151,7 @@ header>nav[aria-label="Main"] a{flex:none;white-space:nowrap;padding:8px 0 !impo
 </style>
 </helmet>
 
-<div style="width:100%;max-width:1440px;margin:0 auto;background:#F5F1E8;overflow:clip">
+<div role="main" style="width:100%;max-width:1440px;margin:0 auto;background:#F5F1E8;overflow:clip">
 
   <div class="lang-bar" data-no-i18n>
     <div class="lang-wrap">
@@ -186,7 +185,7 @@ header>nav[aria-label="Main"] a{flex:none;white-space:nowrap;padding:8px 0 !impo
   <!-- BOOKING -->
   <section id="booking-form" style="padding:48px 40px 88px">
     <div style="max-width:1160px;margin:0 auto">
-      <p style="margin:0;font-size:12px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:#8F6B2E">Book your ride</p>
+      <p style="margin:0;font-size:12px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:#7A5A22">Book your ride</p>
       <h1 style="margin:8px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-style:normal;font-weight:500;font-size:49px;line-height:1.1;">Plan your private ride</h1>
       <p style="margin:12px 0 0;max-width:62ch;font-size:16px;line-height:1.55;color:#4A5D70">Private rides across Luzon. Tell us your route and we prepare a personalized quotation. No payment is needed to send a request.</p>
 
@@ -319,7 +318,7 @@ header>nav[aria-label="Main"] a{flex:none;white-space:nowrap;padding:8px 0 !impo
                 <div style="border:1px solid #E3DCCB;border-radius:4px;overflow:hidden">
                   <button type="button" onClick="{{ toggleStops }}" aria-expanded="{{ showStops }}" style="display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;min-height:56px;box-sizing:border-box;padding:0 18px;border:0;background:#FFFFFF;font:inherit;font-size:15px;font-weight:600;color:#102A43;cursor:pointer;text-align:left">
                     <span>{{ stopsLabel }} <span style="font-weight:500;font-size:13px;color:#5B6D7F">Optional, up to 3</span></span>
-                    <span aria-hidden="true" style="font-size:18px;color:#8F6B2E">{{ stopsIcon }}</span>
+                    <span aria-hidden="true" style="font-size:18px;color:#7A5A22">{{ stopsIcon }}</span>
                   </button>
                   <template data-sc="if" value="{{ showStops }}" hint-placeholder-val="{{ false }}">
                     <div style="display:flex;flex-direction:column;gap:12px;padding:4px 18px 18px">
@@ -466,7 +465,7 @@ header>nav[aria-label="Main"] a{flex:none;white-space:nowrap;padding:8px 0 !impo
                 <div style="display:flex;flex-direction:column;gap:6px">
                   <label for="bf-agree" style="display:flex;align-items:flex-start;gap:12px;font-size:14px;line-height:1.5;color:#102A43;cursor:pointer">
                     <input id="bf-agree" type="checkbox" checked="{{ agree }}" onChange="{{ toggleAgree }}" style="flex:none;width:22px;height:22px;margin:0;accent-color:#102A43">
-                    <span>I have read the <button type="button" onClick="{{ openPrivacy }}" style="border:0;background:none;padding:0;font:inherit;color:#8F6B2E;text-decoration:underline;text-underline-offset:3px;cursor:pointer">Privacy Policy</button> and the <button type="button" onClick="{{ openTerms }}" style="border:0;background:none;padding:0;font:inherit;color:#8F6B2E;text-decoration:underline;text-underline-offset:3px;cursor:pointer">Booking Terms</button>, and I understand that sending a request does not confirm a booking.</span>
+                    <span>I have read the <button type="button" onClick="{{ openPrivacy }}" style="border:0;background:none;padding:0;font:inherit;color:#7A5A22;text-decoration:underline;text-underline-offset:3px;cursor:pointer">Privacy Policy</button> and the <button type="button" onClick="{{ openTerms }}" style="border:0;background:none;padding:0;font:inherit;color:#7A5A22;text-decoration:underline;text-underline-offset:3px;cursor:pointer">Booking Terms</button>, and I understand that sending a request does not confirm a booking.</span>
                   </label>
                   <template data-sc="if" value="{{ errAgree }}" hint-placeholder-val="{{ false }}"><p class="err">{{ errAgree }}</p></template>
                 </div>
@@ -482,7 +481,7 @@ header>nav[aria-label="Main"] a{flex:none;white-space:nowrap;padding:8px 0 !impo
                 <div id="bf-summary" role="status" style="margin-top:28px;padding:24px;border-radius:4px;background:#F5F1E8;border:2px solid #C9A66B">
                   <h2 style="font-family:'Cormorant Garamond',Georgia,serif;margin:0;font-size:28px;font-weight:600;color:#102A43">Your request is ready to send</h2>
                   <p style="margin:8px 0 0;font-size:14px;line-height:1.55;color:#4A5D70">Send it on WhatsApp and we reply with a personalized quotation. If WhatsApp does not open, copy the details and send them to +63 934 598 6176.</p>
-                  <p style="margin:8px 0 0;font-size:14px;line-height:1.55;color:#4A5D70">Check your booking status anytime: <a href="/track" style="color:#8F6B2E;font-weight:700;text-decoration:underline;text-underline-offset:3px">Track My Booking</a></p>
+                  <p style="margin:8px 0 0;font-size:14px;line-height:1.55;color:#4A5D70">Check your booking status anytime: <a href="/track" style="color:#7A5A22;font-weight:700;text-decoration:underline;text-underline-offset:3px">Track My Booking</a></p>
                   <pre style="margin:16px 0 0;padding:16px;border-radius:2px;background:#FFFFFF;border:1px solid #E3DCCB;font:inherit;font-size:14px;line-height:1.65;color:#102A43;white-space:pre-wrap;word-break:break-word;user-select:all">{{ summaryText }}</pre>
                   <div style="margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:12px">
                     <a href="{{ waUrl }}" target="_blank" rel="noopener" class="route-btn" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;box-sizing:border-box;padding:0 28px;border-radius:2px;background:#102A43;color:#C9A66B;font-weight:700;font-size:15px">Request quote on WhatsApp <span aria-hidden="true">&#8599;</span></a>
@@ -568,7 +567,7 @@ header>nav[aria-label="Main"] a{flex:none;white-space:nowrap;padding:8px 0 !impo
                         <div style="min-width:0;box-sizing:border-box;border:1px solid #E3DCCB;border-radius:4px;background:#FFFFFF;padding:22px;display:flex;flex-direction:column;gap:16px">
                           <h3 style="font-family:'Cormorant Garamond',Georgia,serif;margin:0;font-size:25px;font-weight:600">Upload your receipt</h3>
                           <label for="bf-receipt" style="position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:170px;box-sizing:border-box;padding:20px;border:2px dashed #B9AE95;border-radius:8px;background:#FBF8F1;text-align:center;cursor:pointer">
-                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8F6B2E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#7A5A22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
                             <span style="font-size:15px;font-weight:700;color:#102A43">Tap to upload a screenshot</span>
                             <span style="font-size:14px;color:#6B7C8C">or photo of your receipt</span>
                             <input id="bf-receipt" type="file" accept="image/*,.pdf" onChange="{{ setReceipt }}" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer">
@@ -607,7 +606,7 @@ header>nav[aria-label="Main"] a{flex:none;white-space:nowrap;padding:8px 0 !impo
                     <span style="{{ statusStyle }}">{{ statusLabel }}</span>
                   </div>
                   <p style="margin:8px 0 0;font-size:14px;line-height:1.55;color:#4A5D70">Your booking is saved. We will message you to confirm your driver and vehicle. For a faster reply, send these details on WhatsApp. If WhatsApp does not open, copy the details and send them to +63 934 598 6176.</p>
-                  <p style="margin:8px 0 0;font-size:14px;line-height:1.55;color:#4A5D70">Check your booking status anytime: <a href="/track" style="color:#8F6B2E;font-weight:700;text-decoration:underline;text-underline-offset:3px">Track My Booking</a></p>
+                  <p style="margin:8px 0 0;font-size:14px;line-height:1.55;color:#4A5D70">Check your booking status anytime: <a href="/track" style="color:#7A5A22;font-weight:700;text-decoration:underline;text-underline-offset:3px">Track My Booking</a></p>
                   <pre style="margin:16px 0 0;padding:16px;border-radius:2px;background:#FFFFFF;border:1px solid #E3DCCB;font:inherit;font-size:14px;line-height:1.65;color:#102A43;white-space:pre-wrap;word-break:break-word;user-select:all">{{ summaryText }}</pre>
                   <div style="margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:12px">
                     <a href="{{ waUrl }}" target="_blank" rel="noopener" class="route-btn" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;box-sizing:border-box;padding:0 28px;border-radius:2px;background:#102A43;color:#C9A66B;font-weight:700;font-size:15px">Send booking on WhatsApp <span aria-hidden="true">&#8599;</span></a>
@@ -698,7 +697,7 @@ header>nav[aria-label="Main"] a{flex:none;white-space:nowrap;padding:8px 0 !impo
           <button type="button" onClick="{{ closeLegal }}" class="route-btn" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border:0;border-radius:2px;background:#102A43;color:#C9A66B;font:inherit;font-weight:700;font-size:14px;cursor:pointer">&larr; Back to my booking</button>
         </div>
         <div style="padding:32px 28px 8px">
-          <p style="margin:0;font-size:12px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:#8F6B2E">Legal</p>
+          <p style="margin:0;font-size:12px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:#7A5A22">Legal</p>
           <h2 style="margin:8px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-style:normal;font-weight:500;font-size:42px;line-height:1.1;">{{ legalTitle }}</h2>
           <p style="margin:14px 0 0;display:inline-block;padding:6px 14px;border-radius:2px;background:#F1E6CF;font-size:13px;font-weight:600;color:#5A4515">{{ legalDate }}</p>
         </div>
@@ -722,7 +721,7 @@ header>nav[aria-label="Main"] a{flex:none;white-space:nowrap;padding:8px 0 !impo
         <p style="margin:0">We keep booking information only as reasonably needed for inquiries, trip coordination, business records and applicable legal obligations. No online transmission is guaranteed completely secure. Avoid sending payment card details or sensitive identification documents in a general quotation request.</p>
 
         <h2 style="font-family:'Cormorant Garamond',Georgia,serif;margin:36px 0 10px;font-size:28px;font-weight:600;color:#102A43">Your privacy requests</h2>
-        <p style="margin:0">You may ask to access, correct or request deletion of your personal information, subject to applicable legal requirements, by emailing <a href="mailto:manilapampangagotaxi@gmail.com" style="color:#8F6B2E;text-decoration:underline">manilapampangagotaxi@gmail.com</a>. We will review and respond to your request.</p>
+        <p style="margin:0">You may ask to access, correct or request deletion of your personal information, subject to applicable legal requirements, by emailing <a href="mailto:manilapampangagotaxi@gmail.com" style="color:#7A5A22;text-decoration:underline">manilapampangagotaxi@gmail.com</a>. We will review and respond to your request.</p>
 
         <h2 style="font-family:'Cormorant Garamond',Georgia,serif;margin:36px 0 10px;font-size:28px;font-weight:600;color:#102A43">Changes</h2>
         <p style="margin:0">We may update this policy as our services change. The effective date above will be revised when an update is published.</p>
@@ -761,7 +760,7 @@ header>nav[aria-label="Main"] a{flex:none;white-space:nowrap;padding:8px 0 !impo
         <p style="margin:0">Travel time can be affected by traffic, weather, road restrictions and other conditions. If a vehicle or driver change becomes necessary, we will communicate the available options where reasonably possible.</p>
 
         <h2 style="font-family:'Cormorant Garamond',Georgia,serif;margin:36px 0 10px;font-size:28px;font-weight:600;color:#102A43">Questions</h2>
-        <p style="margin:0">Contact <a href="mailto:manilapampangagotaxi@gmail.com" style="color:#8F6B2E;text-decoration:underline">manilapampangagotaxi@gmail.com</a> or <a href="https://api.whatsapp.com/send?phone=639345986176" target="_blank" rel="noopener" style="color:#8F6B2E;text-decoration:underline;text-underline-offset:3px">WhatsApp</a> and Kakao 09853900002 for quotation questions or booking clarification.</p>
+        <p style="margin:0">Contact <a href="mailto:manilapampangagotaxi@gmail.com" style="color:#7A5A22;text-decoration:underline">manilapampangagotaxi@gmail.com</a> or <a href="https://api.whatsapp.com/send?phone=639345986176" target="_blank" rel="noopener" style="color:#7A5A22;text-decoration:underline;text-underline-offset:3px">WhatsApp</a> and Kakao 09853900002 for quotation questions or booking clarification.</p>
       </article>
         </template>
         <div style="padding:24px 28px 32px;display:flex;flex-wrap:wrap;align-items:center;gap:14px">
@@ -901,7 +900,7 @@ const FARES = rateRow ? { sedan: Number(rateRow.sedan) || FARES_DEFAULT.sedan, m
 const peso = (n) => '\u20B1' + n.toLocaleString('en-US');
 const fare = FARES[s.vehicle] || 0;
 const trips = tripDefs.map((t) => ({ ...t, on: s.trip === t.id, style: s.trip === t.id ? on : off, pick: () => this.setState({ trip: t.id, submitted: false }) }));
-const vehicles = vehicleDefs.map((v) => ({ ...v, price: routeFixed ? (v.id === 'van' ? 'By quotation' : peso(FARES[v.id])) : '', priceStyle: 'display:block;font-size:13px;font-weight:600;color:' + (s.vehicle === v.id ? '#C9A66B' : '#8F6B2E'), on: s.vehicle === v.id, style: (s.vehicle === v.id ? on : off) + ';border-radius:2px;width:100%;display:flex;flex-direction:column;align-items:center;gap:2px', pick: () => this.setState({ vehicle: v.id, model: firstModel(v.id), submitted: false, step: (s.step === 4 && v.id === 'van') ? 3 : s.step, confirmed: false }) }));
+const vehicles = vehicleDefs.map((v) => ({ ...v, price: routeFixed ? (v.id === 'van' ? 'By quotation' : peso(FARES[v.id])) : '', priceStyle: 'display:block;font-size:13px;font-weight:600;color:' + (s.vehicle === v.id ? '#C9A66B' : '#7A5A22'), on: s.vehicle === v.id, style: (s.vehicle === v.id ? on : off) + ';border-radius:2px;width:100%;display:flex;flex-direction:column;align-items:center;gap:2px', pick: () => this.setState({ vehicle: v.id, model: firstModel(v.id), submitted: false, step: (s.step === 4 && v.id === 'van') ? 3 : s.step, confirmed: false }) }));
 const models = catModels.map((d) => {
 const sel = selModel === d.id;
 return {
@@ -969,13 +968,13 @@ const methodDefs = [
 { id: 'card', label: 'Visa or Mastercard', sub: 'Coming soon', soon: true }
 ];
 const amountText = peso(fare);
-const PH = '#8F6B2E';
+const PH = '#7A5A22';
 const panels = {
 cash: { title: 'Pay in cash', rows: [['Amount to pay', amountText, '#102A43'], ['Pay to', 'Your driver, on pickup day', '#102A43']], steps: ['Prepare the exact amount in Philippine pesos.', 'Pay your driver at pickup.', 'Ask for your receipt.'], note: 'Advance bookings may need a down payment. We confirm any amount with you before the trip.', qr: false, upload: false },
 bank: { title: 'Pay by bank transfer', rows: [['Bank', 'BDO', '#102A43'], ['Account name', 'Gelyn Cabingan', '#102A43'], ['Account number', '000030166810', '#102A43'], ['Amount to pay', amountText, '#102A43']], steps: ['Transfer the amount shown to the account above.', 'Take a screenshot of your transfer receipt.', 'Upload it on this page.'], note: 'Use your booking reference as the transfer message.', qr: true, upload: true },
 ewallet: { title: 'Pay through GCash or Maya', rows: [['Account name', 'John Karlo Ty', '#102A43'], ['Amount to pay', amountText, '#102A43']], steps: ['Open GCash or Maya and scan the matching QR code.', 'Send the amount shown and take a screenshot of your receipt.', 'Upload it on this page.'], note: 'Transfer fees may apply.', qr: true, upload: true },
 intl: { title: 'Pay with PayPal', rows: [['PayPal', 'paypal.me/mpgtaxi', '#102A43'], ['Amount to pay', amountText, '#102A43']], steps: ['Open the PayPal link and pay the amount shown.', 'Write your booking reference in the PayPal note.', 'Take a screenshot of your payment confirmation and upload it on this page.'], note: 'PayPal fees, if any, are covered by the sender.', qr: false, upload: true, link: true },
-card: { title: 'Pay by Visa or Mastercard', rows: [['Status', 'Coming soon', '#8F6B2E']], steps: ['Visa and Mastercard payments are coming soon.', 'Please choose another payment method for now.'], note: 'Thank you for your patience.', qr: false, upload: false }
+card: { title: 'Pay by Visa or Mastercard', rows: [['Status', 'Coming soon', '#7A5A22']], steps: ['Visa and Mastercard payments are coming soon.', 'Please choose another payment method for now.'], note: 'Thank you for your patience.', qr: false, upload: false }
 };
 const pnl = panels[s.payMethod];
 const needsReceipt = !!(pnl && pnl.upload);
