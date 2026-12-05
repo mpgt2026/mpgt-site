@@ -226,6 +226,7 @@
     var root = document.querySelector('x-dc');
     var script = document.querySelector('script[data-dc-script]');
     if (!root || !script) return;
+    Array.prototype.slice.call(document.querySelectorAll('[data-prerender]')).forEach(function (n) { n.parentNode.removeChild(n); });
 
     var st = document.createElement('style');
     st.textContent = 'x-dc{display:block}';

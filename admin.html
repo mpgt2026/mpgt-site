@@ -11,8 +11,8 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="robots" content="noindex, nofollow">
 <script defer src="/mpgt-sb.js?v=656cc2f7"></script>
-<script defer src="/dc.js?v=26a0c509"></script>
-<script>(function(){var l='en';try{l=localStorage.getItem('mpgt-lang')||'en'}catch(e){}var d=0;function ld(){if(d)return;d=1;var s=document.createElement('script');s.src='/i18n.js?v=79fe078e';document.head.appendChild(s)}if(l!=='en'){ld()}else{addEventListener('load',function(){setTimeout(ld,1500)});document.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('.lang-bar'))ld()},true);document.addEventListener('focusin',function(e){if(e.target.closest&&e.target.closest('.lang-bar'))ld()},true)}})();</script>
+<script defer src="/dc.js?v=3fbeb5d1"></script>
+<script>(function(){var l='en';try{l=localStorage.getItem('mpgt-lang')||'en'}catch(e){}var d=0;function ld(){if(d)return;d=1;var s=document.createElement('script');s.src='/i18n.js?v=79f79261';document.head.appendChild(s)}if(l!=='en'){ld()}else{addEventListener('load',function(){setTimeout(ld,1500)});document.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('.lang-bar'))ld()},true);document.addEventListener('focusin',function(e){if(e.target.closest&&e.target.closest('.lang-bar'))ld()},true)}})();</script>
 </head>
 <body>
 <x-dc>
@@ -270,6 +270,20 @@ a[style*="background:#C9A66B"]:hover,button[style*="background:#C9A66B"]:hover,a
                     </template>
 
                     <div>
+                      <template data-sc="if" value="{{ b.showPayPick }}" hint-placeholder-val="{{ false }}">
+                        <div style="margin:0 0 12px;padding:12px 14px;background:#FFFFFF;border:1px solid #E3DCCB;border-radius:2px">
+                          <p class="lbl" style="margin:0 0 8px">Payment details to send with the quotation</p>
+                          <div style="display:flex;flex-wrap:wrap;gap:8px">
+                            <template data-sc="for" list="{{ b.payOpts }}" as="po" hint-placeholder-count="3"><button type="button" onClick="{{ po.pick }}" style="{{ po.style }}">{{ po.label }}</button></template>
+                          </div>
+                          <template data-sc="if" value="{{ b.hasPayQr }}" hint-placeholder-val="{{ false }}">
+                            <div style="margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+                              <img src="{{ b.payQr }}" alt="QR code to send" style="width:120px;height:auto;border:1px solid #E3DCCB;border-radius:2px" loading="lazy" fetchpriority="low" decoding="async">
+                              <div style="flex:1 1 200px;min-width:0"><p style="margin:0;font-size:12.5px;line-height:1.5;color:#4A5D70">The message includes a link to this QR code. To attach the image itself, download it and send it in the chat.</p><a href="{{ b.payQr }}" download="payment-qr" target="_blank" rel="noopener" style="margin-top:8px;display:inline-flex;align-items:center;justify-content:center;min-height:40px;box-sizing:border-box;padding:0 18px;border-radius:2px;background:#C9A66B;color:#102A43;font-weight:600;font-size:12.5px">Download QR image</a></div>
+                            </div>
+                          </template>
+                        </div>
+                      </template>
                       <p class="lbl" style="margin:0 0 8px">Message to client</p>
                       <p style="margin:0 0 10px;padding:12px 14px;background:#FFFFFF;border:1px solid #E3DCCB;border-left:3px solid #C9A66B;border-radius:2px;font-size:13.5px;line-height:1.6;color:#2B3F55;white-space:pre-wrap;overflow-wrap:anywhere">{{ b.msgText }}</p>
                       <template data-sc="if" value="{{ b.noChannels }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:14px;color:#4A5D70">The client did not leave a WhatsApp number, Kakao ID or email.</p></template>
@@ -941,7 +955,7 @@ if (fresh.length) this.setState({ bookings: fresh.concat(this.state.bookings), n
 constructor(props) {
 super(props);
 this.state = {
-tab: 'bookings', reviews: [], filter: 'all', open: '', copied: '', authed: false, loginUser: '', loginPass: '', loginErr: '', loginInfo: '', rej: null, err: null, calMonth: '', calSel: '', rebookFlash: 0, editing: '', form: {}, confirmDel: '', rateSaved: '', rateDirty: false,
+tab: 'bookings', payPick: {}, reviews: [], filter: 'all', open: '', copied: '', authed: false, loginUser: '', loginPass: '', loginErr: '', loginInfo: '', rej: null, err: null, calMonth: '', calSel: '', rebookFlash: 0, editing: '', form: {}, confirmDel: '', rateSaved: '', rateDirty: false,
 bookings: [
 { id: 'b1', ref: 'MPG-1048', name: 'James Carter', wa: '639170000001', kakao: '', email: 'james.carter@example.com', trip: 'Airport transfer', route: 'NAIA Terminal 3 to Angeles City, Pampanga', date: '2026-12-03', time: '14:30', pax: 3, vehicle: 'Toyota Innova', status: 'new', quote: '', pay: 'card', paid: false, link: null, notes: 'Flight arrives 13:50. Two large suitcases.' },
 { id: 'b2', ref: 'MPG-1047', name: 'Aiko Tanaka', wa: '', kakao: 'aiko.tanaka', email: '', trip: 'One-way', route: 'Clark International Airport to Subic Bay', date: '2026-12-06', time: '09:00', pax: 2, vehicle: 'Toyota Vios', status: 'quoted', quote: '4500', pay: 'gcash', paid: false, link: null, notes: 'Hotel pickup at arrivals hall.' },
@@ -1109,23 +1123,36 @@ const qNum = Number(b.quote) > 0 ? Number(b.quote) : 0;
 const amt = qNum ? 'PHP ' + qNum.toLocaleString('en-PH') : '';
 const tripLine = b.route + ', ' + fmtDate(b.date) + ' ' + fmtTime(b.time);
 
+const payKeyNow = (s.payPick && s.payPick[b.id]) || (b.pay === 'gcash' ? 'gcash' : b.pay === 'bank' ? 'bank' : b.pay === 'intl' ? 'paypal' : 'none');
+const PAYOPTS = [{ k: 'none', label: 'No payment details' }, { k: 'gcash', label: 'GCash QR', qr: '/assets/44247fe0abf2fcc69c1231d6e12ef4fc.png' }, { k: 'maya', label: 'Maya QR', qr: '/assets/dee003d28159b4a45ff1eb0f9183c7b4.png' }, { k: 'bdoqr', label: 'BDO InstaPay QR', qr: '/assets/df12e363a1e4e9e485acae7691a23e24.png' }, { k: 'bank', label: 'Bank details (BDO)' }, { k: 'paypal', label: 'PayPal' }];
+const payOpts = PAYOPTS.map((o) => ({ label: o.label, on: o.k === payKeyNow, style: 'min-height:40px;padding:0 14px;border-radius:2px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;' + (o.k === payKeyNow ? 'border:2px solid #102A43;background:#102A43;color:#C9A66B' : 'border:1px solid #D8CFBA;background:#FFFFFF;color:#102A43'), pick: () => this.setState({ payPick: Object.assign({}, this.state.payPick || {}, { [b.id]: o.k }) }) }));
+const payQr = (PAYOPTS.find((o) => o.k === payKeyNow) || {}).qr || '';
 // ----- message to the client, based on the current status -----
 const hi = 'Hello ' + b.name + ', this is Manila Pampanga Go Taxi.';
 let msg = '';
 if (b.status === 'new') {
 msg = hi + ' We received your request ' + b.ref + ' (' + tripLine + '). We will send your quotation shortly.';
 } else if (b.status === 'quoted') {
-const act = lkState === 'active';
-const LINKTXT = act ? ' Please complete your payment here: ' + linkUrl + ' (this link is valid for 24 hours, until ' + expText + '). It shows the bank, GCash, Maya and PayPal details.' : '';
-const AFTER = ' After paying, please send your receipt in this chat.';
-const HOW = {
-card: ' Visa and Mastercard payments are coming soon. Please pay by bank transfer, GCash, Maya or PayPal.' + LINKTXT + AFTER,
-gcash: (act ? LINKTXT : ' Please pay by GCash or Maya (account name John Karlo Ty).') + AFTER,
-bank: (act ? LINKTXT : ' Please pay by bank transfer to BDO, Gelyn Cabingan, account number 000030166810.') + AFTER,
-intl: (act ? LINKTXT : ' Please pay by PayPal: https://paypal.me/mpgtaxi' + (qNum ? '/' + qNum + 'PHP' : '') + '.') + AFTER,
-cash: ' You can pay in cash on the day of your trip.'
+const first = String(b.name || '').trim().split(/\s+/)[0] || 'there';
+const rp = String(b.route || '').split(' to ');
+const pu = rp.length > 1 ? rp[0] : String(b.route || '');
+const ds = rp.length > 1 ? rp.slice(1).join(' to ') : '';
+const tk = String(b.trip || 'one-way').toLowerCase().replace(/\s*\(.*\)/, '');
+const tripPh = /one-way|round/.test(tk) ? tk + ' trip' : tk;
+const when = fmtDate(b.date);
+const rate = qNum ? '₱' + qNum.toLocaleString('en-PH') : 'to be confirmed';
+const SITE_URL = 'https://www.manilapampangagotaxi.com';
+const amtLine = qNum ? 'Amount: ' + rate + '\n' : '';
+const PAYTXT = {
+none: '',
+gcash: 'To secure your reservation, you may pay through GCash.\nAccount name: John Karlo Ty\n' + amtLine + 'Scan this QR code: ' + SITE_URL + '/assets/44247fe0abf2fcc69c1231d6e12ef4fc.png',
+maya: 'To secure your reservation, you may pay through Maya.\nAccount name: John Karlo Ty\n' + amtLine + 'Scan this QR code: ' + SITE_URL + '/assets/dee003d28159b4a45ff1eb0f9183c7b4.png',
+bank: 'To secure your reservation, you may pay by bank transfer.\nBank: BDO\nAccount name: Gelyn Cabingan\nAccount number: 000030166810\n' + amtLine,
+bdoqr: 'To secure your reservation, you may pay through BDO InstaPay.\nAccount name: Gelyn Cabingan\n' + amtLine + 'Scan this QR code: ' + SITE_URL + '/assets/df12e363a1e4e9e485acae7691a23e24.png',
+paypal: 'To secure your reservation, you may pay through PayPal: https://paypal.me/mpgtaxi' + (qNum ? '/' + qNum + 'PHP' : '')
 };
-msg = hi + ' Thank you for your request ' + b.ref + ' (' + tripLine + '). Our quotation is ' + (amt || 'to follow') + '.' + (HOW[b.pay] || '');
+const payBlock = PAYTXT[payKeyNow] ? '\n\n' + PAYTXT[payKeyNow].trim() + '\nAfter paying, please send your receipt in this chat.' : '';
+msg = 'Hi ' + first + '! Thank you for your patience!\n\nWe can offer you a ' + b.vehicle + ' for ' + rate + ' for your ' + tripPh + (ds ? ' from ' + pu + ' to ' + ds : ' (' + pu + ')') + ' on ' + when + '.\n\nTrip Details:\n\n- Booking Reference: ' + b.ref + '\n- Pickup: ' + pu + '\n- Destination: ' + (ds || '-') + '\n- Date: ' + when + '\n- Time: ' + fmtTime(b.time) + '\n- Passengers: ' + b.pax + '\n- Vehicle: ' + b.vehicle + '\n- Total Rate: ' + rate + '\n\nPlease let us know if you\'d like to proceed with the booking so we can secure your reservation.' + payBlock + '\n\nThank you for choosing Manila Pampanga Go Taxi';
 } else if (b.status === 'confirmed') {
 msg = hi + (b.rebooked ? ' Your rebooking for ' + b.ref + ' is confirmed and your payment is already received.' : (b.pay === 'cash' ? ' Your booking ' + b.ref + ' is confirmed. Please pay ' + (amt || 'the agreed fare') + ' in cash on the day of your trip.' : ' We have received your payment' + (amt ? ' of ' + amt : '') + ' and your booking ' + b.ref + ' is confirmed.')) + ' Trip: ' + tripLine + '. Vehicle: ' + b.vehicle + '.' + (b.driver ? ' Driver: ' + b.driver + '.' : '') + (b.car ? ' Car: ' + b.car + '.' : '') + (b.plate ? ' Plate number: ' + b.plate + '.' : '') + ' You can check your booking status anytime at https://www.manilapampangagotaxi.com/track . Thank you for choosing us, we look forward to driving you.';
 } else if (b.status === 'rejected') {
@@ -1144,6 +1171,7 @@ copyLabel: s.copied === key ? 'Copied' : 'Copy message',
 copyStyle: 'min-height:40px;padding:0 16px;border-radius:2px;border:1px solid #D8CFBA;background:#FFFFFF;color:#102A43;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer'
 });
 if (b.wa) channels.push({ label: 'WhatsApp', value: '+' + b.wa, isLink: true, action: 'Open WhatsApp', target: '_blank', href: 'https://wa.me/' + b.wa + '?text=' + encodeURIComponent(msg), ...copyBtn(b.id + 'wa', msg) });
+if (b.wa) channels.push({ label: 'Viber', value: '+' + b.wa, isLink: true, action: 'Open Viber', target: '_self', hint: 'Viber cannot pre-fill the message. Tap Copy message, then paste it into the chat.', href: 'viber://chat?number=%2B' + b.wa, ...copyBtn(b.id + 'vb', msg) });
 if (b.kakao) channels.push({ label: 'Kakao', value: b.kakao, isLink: false, action: '', href: '', ...copyBtn(b.id + 'kk', msg) });
 if (b.email) channels.push({ label: 'Email', value: b.email, isLink: true, action: 'Open email', target: '_self', hint: 'If nothing opens, this computer has no email app set up. Use Open Gmail instead, or Copy message and paste it into any email.', action2: 'Open Gmail', href2: 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(b.email) + '&su=' + encodeURIComponent('Your request ' + b.ref + ' - Manila Pampanga Go Taxi') + '&body=' + encodeURIComponent(msg), href: 'mailto:' + b.email + '?subject=' + encodeURIComponent('Your request ' + b.ref + ' - Manila Pampanga Go Taxi') + '&body=' + encodeURIComponent(msg), ...copyBtn(b.id + 'em', msg) });
 
@@ -1188,7 +1216,7 @@ actions.push({ label: 'Reject', style: BTN.danger, pick: () => this.setState({ r
 }
 const hints = [];
 if (b.status === 'new' || b.status === 'quoted') {
-hints.push({ label: 'Send quote', text: b.pay === 'cash' ? 'The client gets the quoted amount and pays cash on the day.' : 'The client gets the quoted amount and a 24-hour payment link with the bank, GCash, Maya and PayPal details.' });
+hints.push({ label: 'Send quote', text: 'Saves your quotation rate and prepares the quotation message below. Choose the payment details (QR or bank) to include, then send it through WhatsApp, Viber, Kakao or email.' });
 hints.push({ label: b.pay === 'cash' ? 'Confirm booking' : 'Confirm payment and booking', text: b.pay === 'cash' ? 'The client is told the booking is successful and pays cash on the day.' : 'The client is told their payment was received and the booking is successful.' });
 hints.push({ label: 'Reject', text: 'Pick a reason. The client is notified' + (b.pay === 'cash' ? '.' : ', and gets a rebooking link if they already paid by GCash, Maya or bank transfer.') });
 } else if (b.status === 'rebooking') {
@@ -1268,6 +1296,10 @@ cancelLink: () => patchB({ link: Object.assign({}, b.link, { cancelled: true }) 
 copyLink: () => { const done = () => { this.setState({ copied: b.id + 'lk' }); setTimeout(() => { if (this.state.copied === b.id + 'lk') this.setState({ copied: '' }); }, 2000); }; try { navigator.clipboard.writeText(linkUrl).then(done, done); } catch (err) { done(); } },
 copyLinkLabel: s.copied === b.id + 'lk' ? 'Copied' : 'Copy link',
 msgText: msg,
+showPayPick: b.status === 'quoted',
+payOpts,
+payQr,
+hasPayQr: !!payQr,
 statusLabel: st.label,
 badgeStyle: 'flex:0 0 auto;min-width:92px;box-sizing:border-box;padding:5px 12px;border-radius:2px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-align:center;background:' + st.bg + ';color:' + st.fg,
 cardStyle: 'background:#FFFFFF;border:1px solid ' + (isOpen ? '#C9A66B' : '#E3DCCB') + ';border-radius:4px;overflow:hidden;' + (b.status === 'rejected' ? 'opacity:.8' : ''),

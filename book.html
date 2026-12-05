@@ -7,7 +7,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Book a Private Car with Driver | Manila Pampanga Go Taxi</title>
-<meta name="description" content="Request a free quotation for a private car with a driver in Pampanga, Metro Manila and across Luzon. Choose your vehicle and pay online or by your preferred method.">
+<meta name="description" content="Request a free quotation for a private car with a driver in Pampanga, Metro Manila and across Luzon. Choose your vehicle and send your trip details.">
 <meta name="theme-color" content="#102A43">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -18,15 +18,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Manila Pampanga Go Taxi">
 <meta property="og:title" content="Book a Private Car with Driver | Manila Pampanga Go Taxi">
-<meta property="og:description" content="Request a free quotation for a private car with a driver in Pampanga, Metro Manila and across Luzon. Choose your vehicle and pay online or by your preferred method.">
+<meta property="og:description" content="Request a free quotation for a private car with a driver in Pampanga, Metro Manila and across Luzon. Choose your vehicle and send your trip details.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Book a Private Car with Driver | Manila Pampanga Go Taxi">
-<meta name="twitter:description" content="Request a free quotation for a private car with a driver in Pampanga, Metro Manila and across Luzon. Choose your vehicle and pay online or by your preferred method.">
+<meta name="twitter:description" content="Request a free quotation for a private car with a driver in Pampanga, Metro Manila and across Luzon. Choose your vehicle and send your trip details.">
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18602427924');gtag('config','G-Q09958C5SX');(function(){var d=0;function g(){if(d)return;d=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=AW-18602427924';document.head.appendChild(s)}['pointerdown','keydown','scroll','touchstart'].forEach(function(e){addEventListener(e,g,{once:true,passive:true})});addEventListener('load',function(){setTimeout(g,7000)})})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.manilapampangagotaxi.com/"}, {"@type": "ListItem", "position": 2, "name": "Book a Private Car with Driver", "item": "https://www.manilapampangagotaxi.com/book"}]}</script>
 <script defer src="/mpgt-sb.js?v=656cc2f7"></script>
-<script defer src="/dc.js?v=26a0c509"></script>
-<script>(function(){var l='en';try{l=localStorage.getItem('mpgt-lang')||'en'}catch(e){}var d=0;function ld(){if(d)return;d=1;var s=document.createElement('script');s.src='/i18n.js?v=79fe078e';document.head.appendChild(s)}if(l!=='en'){ld()}else{addEventListener('load',function(){setTimeout(ld,1500)});document.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('.lang-bar'))ld()},true);document.addEventListener('focusin',function(e){if(e.target.closest&&e.target.closest('.lang-bar'))ld()},true)}})();</script>
+<script defer src="/dc.js?v=3fbeb5d1"></script>
+<script>(function(){var l='en';try{l=localStorage.getItem('mpgt-lang')||'en'}catch(e){}var d=0;function ld(){if(d)return;d=1;var s=document.createElement('script');s.src='/i18n.js?v=79f79261';document.head.appendChild(s)}if(l!=='en'){ld()}else{addEventListener('load',function(){setTimeout(ld,1500)});document.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('.lang-bar'))ld()},true);document.addEventListener('focusin',function(e){if(e.target.closest&&e.target.closest('.lang-bar'))ld()},true)}})();</script>
 </head>
 <body>
 <x-dc>
@@ -367,6 +367,7 @@ header>nav[aria-label="Main"] a{flex:none;white-space:nowrap;padding:8px 0 !impo
 
             <!-- STEP 3: DETAILS -->
             <template data-sc="if" value="{{ isStep3 }}" hint-placeholder-val="{{ false }}">
+              <template data-sc="if" value="{{ showForm }}" hint-placeholder-val="{{ true }}">
               <form onSubmit="{{ submit }}" novalidate="" style="display:flex;flex-direction:column;gap:22px">
                 <div>
                   <h2 style="font-family:'Cormorant Garamond',Georgia,serif;margin:0;font-size:31px;font-weight:600">Your details</h2>
@@ -462,19 +463,41 @@ header>nav[aria-label="Main"] a{flex:none;white-space:nowrap;padding:8px 0 !impo
                   <button type="button" onClick="{{ submit }}" class="route-btn" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 32px;border:0;border-radius:2px;background:#102A43;color:#C9A66B;font:inherit;font-weight:700;font-size:16px;cursor:pointer">{{ submitLabel }} <span aria-hidden="true">&rarr;</span></button>
                 </div>
               </form>
+              </template>
 
-              <template data-sc="if" value="{{ submitted }}" hint-placeholder-val="{{ false }}">
-                <div id="bf-summary" role="status" style="margin-top:28px;padding:24px;border-radius:4px;background:#F5F1E8;border:2px solid #C9A66B">
-                  <h2 style="font-family:'Cormorant Garamond',Georgia,serif;margin:0;font-size:28px;font-weight:600;color:#102A43">Your request is ready to send</h2>
-                  <p style="margin:8px 0 0;font-size:14px;line-height:1.55;color:#4A5D70">Send it on WhatsApp and we reply with a personalized quotation. If WhatsApp does not open, copy the details and send them to +63 934 598 6176.</p>
-                  <p style="margin:8px 0 0;font-size:14px;line-height:1.55;color:#4A5D70">Check your booking status anytime: <a href="/track" style="color:#7A5A22;font-weight:700;text-decoration:underline;text-underline-offset:3px">Track My Booking</a></p>
-                  <pre style="margin:16px 0 0;padding:16px;border-radius:2px;background:#FFFFFF;border:1px solid #E3DCCB;font:inherit;font-size:14px;line-height:1.65;color:#102A43;white-space:pre-wrap;word-break:break-word;user-select:all">{{ summaryText }}</pre>
+              <!-- REVIEW (not sent yet) -->
+              <template data-sc="if" value="{{ reviewing }}" hint-placeholder-val="{{ false }}">
+                <div id="bf-review" role="region" aria-label="Review your request" style="padding:24px;border-radius:4px;background:#F5F1E8;border:2px solid #C9A66B">
+                  <h2 style="font-family:'Cormorant Garamond',Georgia,serif;margin:0;font-size:28px;font-weight:600;color:#102A43">Review your request</h2>
+                  <p style="margin:8px 0 0;font-size:14px;line-height:1.55;color:#4A5D70">Please check your details. When you confirm, your request is sent to us and can no longer be edited here.</p>
+                  <pre style="margin:16px 0 0;padding:16px;border-radius:2px;background:#FFFFFF;border:1px solid #E3DCCB;font:inherit;font-size:14px;line-height:1.65;color:#102A43;white-space:pre-wrap;word-break:break-word">{{ summaryText }}</pre>
                   <div style="margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:12px">
-                    <a href="{{ waUrl }}" target="_blank" rel="noopener" class="route-btn" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;box-sizing:border-box;padding:0 28px;border-radius:2px;background:#102A43;color:#C9A66B;font-weight:700;font-size:15px">Request quote on WhatsApp <span aria-hidden="true">&#8599;</span></a>
-                    <button type="button" onClick="{{ copy }}" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:0;border-radius:2px;background:#C9A66B;color:#102A43;font:inherit;font-weight:700;font-size:15px;cursor:pointer">Copy details</button>
-                    <button type="button" onClick="{{ edit }}" class="ghost" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:2px solid #102A43;border-radius:2px;background:transparent;color:#102A43;font:inherit;font-weight:600;font-size:15px;cursor:pointer">Edit details</button>
+                    <button type="button" onClick="{{ confirmSend }}" class="route-btn" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 32px;border:0;border-radius:2px;background:#102A43;color:#C9A66B;font:inherit;font-weight:700;font-size:16px;cursor:pointer">Confirm request <span aria-hidden="true">&rarr;</span></button>
+                    <button type="button" onClick="{{ editReview }}" class="ghost" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:2px solid #102A43;border-radius:2px;background:transparent;color:#102A43;font:inherit;font-weight:600;font-size:15px;cursor:pointer">Edit details</button>
                   </div>
-                  <p style="margin:12px 0 0;font-size:13px;color:#4A5D70">{{ copied }}</p>
+                </div>
+              </template>
+
+              <!-- SENT (final: no editing) -->
+              <template data-sc="if" value="{{ sent }}" hint-placeholder-val="{{ false }}">
+                <div id="bf-sent" role="status" style="padding:26px;border-radius:4px;background:#F5F1E8;border:2px solid #C9A66B">
+                  <h2 style="font-family:'Cormorant Garamond',Georgia,serif;margin:0;font-size:30px;font-weight:600;color:#102A43">Your request has been sent</h2>
+                  <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:#4A5D70">Your booking request was already sent to us. Keep your booking reference ID below and use it to track your booking anytime.</p>
+                  <div style="margin:18px 0 0;padding:16px 18px;background:#FFFFFF;border:1px solid #E3DCCB;border-radius:2px">
+                    <span style="display:block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#7A5A22">Booking reference</span>
+                    <span style="display:block;margin-top:4px;font-family:'Cormorant Garamond',Georgia,serif;font-size:34px;font-weight:700;letter-spacing:.04em;color:#102A43;user-select:all">{{ ref }}</span>
+                  </div>
+                  <p style="margin:16px 0 0;font-size:14px;line-height:1.55;color:#4A5D70"><a href="{{ trackUrl }}" style="color:#7A5A22;font-weight:700;text-decoration:underline;text-underline-offset:3px">Track my booking</a>. You will need this reference and the email or phone number you used.</p>
+                  <h3 style="margin:24px 0 0;font-size:16px;font-weight:700;color:#102A43">Send your request quote through</h3>
+                  <p style="margin:6px 0 0;font-size:13.5px;line-height:1.55;color:#4A5D70">Choose the app you use. Your details are filled in or copied for you; just send the message so we can reply with your quotation.</p>
+                  <div style="margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px">
+                    <a href="{{ waSent }}" target="_blank" rel="noopener" class="route-btn" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;box-sizing:border-box;padding:0 18px;border-radius:2px;background:#1E9E52;color:#FFFFFF;font-weight:700;font-size:15px;text-decoration:none">via WhatsApp <span aria-hidden="true">&#8599;</span></a>
+                    <a href="{{ viberUrl }}" onClick="{{ copySent }}" class="route-btn" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;box-sizing:border-box;padding:0 18px;border-radius:2px;background:#7360F2;color:#FFFFFF;font-weight:700;font-size:15px;text-decoration:none">via Viber <span aria-hidden="true">&#8599;</span></a>
+                    <button type="button" onClick="{{ kakaoSend }}" class="route-btn" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 18px;border:0;border-radius:2px;background:#FEE500;color:#3C1E1E;font:inherit;font-weight:700;font-size:15px;cursor:pointer">via KakaoTalk</button>
+                    <a href="{{ messengerUrl }}" target="_blank" rel="noopener" onClick="{{ copySent }}" class="route-btn" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;box-sizing:border-box;padding:0 18px;border-radius:2px;background:#0A7CFF;color:#FFFFFF;font-weight:700;font-size:15px;text-decoration:none">via Facebook Messenger <span aria-hidden="true">&#8599;</span></a>
+                  </div>
+                  <p style="margin:14px 0 0;font-size:13.5px;line-height:1.55;color:#102A43;font-weight:600">{{ copied }}</p>
+                  <p style="margin:12px 0 0;font-size:13px;line-height:1.55;color:#4A5D70">For Viber, KakaoTalk and Messenger, your details are copied automatically. Paste them into the chat and send. KakaoTalk: add us with 0985 390 0002.</p>
                 </div>
               </template>
             </template>
@@ -778,7 +801,8 @@ header>nav[aria-label="Main"] a{flex:none;white-space:nowrap;padding:8px 0 !impo
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { step: 1, trip: 'oneway', pickup: '', dest: '', date: '', time: '', pax: '1', showStops: false, stop1: '', stop2: '', stop3: '', vehicle: 'sedan', model: 'mirage', name: '', phone: '', email: '', kakao: '', pay: '', notes: '', flight: '', terminal: '', arrival: '', agree: false, errors: {}, submitted: false, copied: '', legal: '', routeKind: (() => { try { const h = (location.hash || '').slice(1); return h === 'pm' || h === 'mp' ? h : 'custom'; } catch (err) { return 'custom'; } })(), payMethod: '', receipt: '', receiptSent: false, ref: '', confirmed: false };
+this.state = { step: 1, trip: 'oneway', pickup: '', dest: '', date: '', time: '', pax: '1', showStops: false, stop1: '', stop2: '', stop3: '', vehicle: 'sedan', model: 'mirage', name: '', phone: '', email: '', kakao: '', pay: '', notes: '', flight: '', terminal: '', arrival: '', agree: false, errors: {}, submitted: false, copied: '', legal: '', routeKind: (() => { try { const h = (location.hash || '').slice(1); return h === 'pm' || h === 'mp' ? h : 'custom'; } catch (err) { return 'custom'; } })(), payMethod: '', receipt: '', receiptSent: false, ref: '', confirmed: false, reviewing: false, sent: false };
+try { const q = new URLSearchParams(location.search).get('v'); const dm = { sedan: 'mirage', mpv: 'xpander', van: 'hiace' }; if (dm[q]) { this.state.vehicle = q; this.state.model = dm[q]; } } catch (err) {}
 }
 suggest(field, q) {
 try { clearTimeout(this.sgTimer); } catch (err) {}
@@ -996,6 +1020,7 @@ return { id: 'n' + ref, ref, lang: (() => { try { return localStorage.getItem('m
 };
 const summaryText = (fixed ? 'Hello Manila Pampanga Go Taxi, I would like to confirm this booking.' : 'Hello Manila Pampanga Go Taxi, I would like a quotation.') + '\n\n' + lines.join('\n');
 
+const sentText = () => summaryText.replace('\n\n', '\n\nBooking reference: ' + (s.ref || '') + '\n');
 const glance = [
 { k: 'Trip type', v: tripLabel },
 { k: 'Route', v: ready ? pickup + ' → ' + dest : 'Choose pickup and drop-off' },
@@ -1017,7 +1042,7 @@ current: cur ? 'step' : 'false',
 btnStyle: 'display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:4px 0;font:inherit;cursor:' + (d.n <= s.step ? 'pointer' : 'default'),
 numStyle: 'display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;font-size:14px;font-weight:700;' + (cur ? 'background:#102A43;color:#C9A66B;' : done ? 'background:#C9A66B;color:#102A43;' : 'background:#FFFFFF;color:#5B6D7F;border:1.5px solid #D8CFBA;'),
 labelStyle: 'font-size:14px;font-weight:' + (cur ? '700' : '600') + ';color:' + (cur ? '#102A43' : done ? '#4A5D70' : '#6B7C8C'),
-pick: () => { if (d.n <= s.step) { this.setState({ step: d.n, submitted: false, confirmed: false }); top(); } }
+pick: () => { if (s.sent || s.reviewing) return; if (d.n <= s.step) { this.setState({ step: d.n, submitted: false, confirmed: false }); top(); } }
 };
 });
 
@@ -1080,6 +1105,11 @@ showFlight: s.trip === 'airport',
 hasFormErr: !!(e.name || e.phone || e.agree), errPickup: e.pickup || '', errDest: e.dest || '', errDate: e.date || '', errName: e.name || '', errPhone: e.phone || '', errAgree: e.agree || '',
 invPickup: !!e.pickup, invDest: !!e.dest, invDate: !!e.date, invName: !!e.name, invPhone: !!e.phone,
 submitted: s.submitted, summaryText, copied: s.copied,
+reviewing: s.reviewing, sent: s.sent, showForm: !s.reviewing && !s.sent, ref: s.ref,
+trackUrl: '/track?ref=' + enc(s.ref || ''),
+waSent: 'https://wa.me/' + WA + '?text=' + enc(sentText()),
+viberUrl: 'viber://chat?number=%2B' + WA,
+messengerUrl: 'https://m.me/61563234841462',
 waUrl: 'https://wa.me/' + WA + '?text=' + enc(summaryText),
 next1: () => {
 const errs = {};
@@ -1101,9 +1131,8 @@ if (!s.agree) errs.agree = 'Please confirm to continue.';
 const ok = Object.keys(errs).length === 0;
 if (fixed && ok) { this.setState({ errors: {}, step: 4, confirmed: false, submitted: false, copied: '', ref: s.ref || ('MPG-' + String(Math.floor(10000 + Math.random() * 90000))) }); top(); return; }
 if (ok) {
-const ref = s.ref || ('MPG-' + String(Math.floor(10000 + Math.random() * 90000)));
-this.saveInbox(record(ref));
-this.setState({ errors: errs, submitted: true, copied: '', ref });
+this.setState({ errors: {}, reviewing: true, submitted: false, copied: '' });
+top();
 return;
 }
 this.setState({ errors: errs, submitted: false, copied: '' });
@@ -1114,7 +1143,24 @@ try {
 navigator.clipboard.writeText(summaryText).then(() => this.setState({ copied: 'Copied. Paste it into WhatsApp or Messenger.' }), fail);
 } catch (err) { fail(); }
 },
-edit: () => this.setState({ submitted: false, copied: '' })
+edit: () => this.setState({ submitted: false, copied: '' }),
+editReview: () => { if (this._sentLock) return; this.setState({ reviewing: false, copied: '' }); top(); },
+confirmSend: () => {
+if (this._sentLock) return;
+this._sentLock = true;
+const ref = s.ref || ('MPG-' + String(Math.floor(10000 + Math.random() * 90000)));
+this.saveInbox(record(ref));
+this.setState({ sent: true, reviewing: false, submitted: false, copied: '', ref });
+top();
+},
+copySent: () => {
+const say = (m) => this.setState({ copied: m });
+try { navigator.clipboard.writeText(sentText()).then(() => say('Details copied. Paste them into the chat and send.'), () => say('Select and copy your details from your booking, then paste them into the chat.')); } catch (err) { say('Select and copy your details from your booking, then paste them into the chat.'); }
+},
+kakaoSend: () => {
+const say = (m) => this.setState({ copied: m });
+try { navigator.clipboard.writeText(sentText()).then(() => say('Details copied. Open KakaoTalk, add us with 0985 390 0002 and paste your details.'), () => say('Open KakaoTalk and add us with 0985 390 0002, then send your booking reference ' + (s.ref || '') + '.')); } catch (err) { say('Open KakaoTalk and add us with 0985 390 0002, then send your booking reference ' + (s.ref || '') + '.'); }
+}
 };
 }
 }

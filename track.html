@@ -13,8 +13,8 @@
 <meta name="robots" content="noindex, nofollow">
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18602427924');gtag('config','G-Q09958C5SX');(function(){var d=0;function g(){if(d)return;d=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=AW-18602427924';document.head.appendChild(s)}['pointerdown','keydown','scroll','touchstart'].forEach(function(e){addEventListener(e,g,{once:true,passive:true})});addEventListener('load',function(){setTimeout(g,7000)})})();</script>
 <script defer src="/mpgt-sb.js?v=656cc2f7"></script>
-<script defer src="/dc.js?v=26a0c509"></script>
-<script>(function(){var l='en';try{l=localStorage.getItem('mpgt-lang')||'en'}catch(e){}var d=0;function ld(){if(d)return;d=1;var s=document.createElement('script');s.src='/i18n.js?v=79fe078e';document.head.appendChild(s)}if(l!=='en'){ld()}else{addEventListener('load',function(){setTimeout(ld,1500)});document.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('.lang-bar'))ld()},true);document.addEventListener('focusin',function(e){if(e.target.closest&&e.target.closest('.lang-bar'))ld()},true)}})();</script>
+<script defer src="/dc.js?v=3fbeb5d1"></script>
+<script>(function(){var l='en';try{l=localStorage.getItem('mpgt-lang')||'en'}catch(e){}var d=0;function ld(){if(d)return;d=1;var s=document.createElement('script');s.src='/i18n.js?v=79f79261';document.head.appendChild(s)}if(l!=='en'){ld()}else{addEventListener('load',function(){setTimeout(ld,1500)});document.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('.lang-bar'))ld()},true);document.addEventListener('focusin',function(e){if(e.target.closest&&e.target.closest('.lang-bar'))ld()},true)}})();</script>
 </head>
 <body>
 <x-dc>
@@ -91,7 +91,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { ref: '', contact: '', err: '', tried: false, busy: false, res: null };
+this.state = { ref: (() => { try { return (new URLSearchParams(location.search).get('ref') || '').slice(0, 20); } catch (e) { return ''; } })(), contact: '', err: '', tried: false, busy: false, res: null };
 }
 renderVals() {
 const s = this.state;
