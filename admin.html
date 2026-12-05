@@ -1132,13 +1132,13 @@ const SITE_URL = 'https://www.manilapampangagotaxi.com';
 const amtLine = qNum ? 'Amount: ' + rate + '\n' : '';
 const PAYTXT = {
 none: '',
-gcash: 'To secure your reservation, you may pay through GCash.\nAccount name: John Karlo Ty\n' + amtLine + 'Scan this QR code: ' + SITE_URL + '/assets/44247fe0abf2fcc69c1231d6e12ef4fc.png',
-maya: 'To secure your reservation, you may pay through Maya.\nAccount name: John Karlo Ty\n' + amtLine + 'Scan this QR code: ' + SITE_URL + '/assets/dee003d28159b4a45ff1eb0f9183c7b4.png',
+gcash: 'To secure your reservation, you may pay through GCash.\nAccount name: John Karlo Ty\n' + amtLine + 'Click the link to view the QR code: ' + SITE_URL + '/qr/gcash',
+maya: 'To secure your reservation, you may pay through Maya.\nAccount name: John Karlo Ty\n' + amtLine + 'Click the link to view the QR code: ' + SITE_URL + '/qr/maya',
 bank: 'To secure your reservation, you may pay by bank transfer.\nBank: BDO\nAccount name: Gelyn Cabingan\nAccount number: 000030166810\n' + amtLine,
-bdoqr: 'To secure your reservation, you may pay through BDO InstaPay.\nAccount name: Gelyn Cabingan\n' + amtLine + 'Scan this QR code: ' + SITE_URL + '/assets/df12e363a1e4e9e485acae7691a23e24.png',
+bdoqr: 'To secure your reservation, you may pay through BDO InstaPay.\nAccount name: Gelyn Cabingan\n' + amtLine + 'Click the link to view the QR code: ' + SITE_URL + '/qr/bdo',
 paypal: 'To secure your reservation, you may pay through PayPal: https://paypal.me/mpgtaxi' + (qNum ? '/' + qNum + 'PHP' : '')
 };
-const payBlock = PAYTXT[payKeyNow] ? '\n\n' + PAYTXT[payKeyNow].trim() + '\nAfter paying, please send your receipt in this chat.' : '';
+const payBlock = PAYTXT[payKeyNow] ? '\n\n' + PAYTXT[payKeyNow].trim() + '\nAfter paying, please send your receipt in this message.' : '';
 msg = 'Hi ' + first + '! Thank you for your patience!\n\nWe can offer you a ' + b.vehicle + ' for ' + rate + ' for your ' + tripPh + (ds ? ' from ' + pu + ' to ' + ds : ' (' + pu + ')') + ' on ' + when + '.\n\nTrip Details:\n\n- Booking Reference: ' + b.ref + '\n- Pickup: ' + pu + '\n- Destination: ' + (ds || '-') + '\n- Date: ' + when + '\n- Time: ' + fmtTime(b.time) + '\n- Passengers: ' + b.pax + '\n- Vehicle: ' + b.vehicle + '\n- Total Rate: ' + rate + '\n\nPlease let us know if you\'d like to proceed with the booking so we can secure your reservation.' + payBlock + '\n\nThank you for choosing Manila Pampanga Go Taxi';
 } else if (b.status === 'confirmed') {
 msg = hi + (b.rebooked ? ' Your rebooking for ' + b.ref + ' is confirmed and your payment is already received.' : (b.pay === 'cash' ? ' Your booking ' + b.ref + ' is confirmed. Please pay ' + (amt || 'the agreed fare') + ' in cash on the day of your trip.' : ' We have received your payment' + (amt ? ' of ' + amt : '') + ' and your booking ' + b.ref + ' is confirmed.')) + ' Trip: ' + tripLine + '. Vehicle: ' + b.vehicle + '.' + (b.driver ? ' Driver: ' + b.driver + '.' : '') + (b.car ? ' Car: ' + b.car + '.' : '') + (b.plate ? ' Plate number: ' + b.plate + '.' : '') + ' You can check your booking status anytime at https://www.manilapampangagotaxi.com/track . Thank you for choosing us, we look forward to driving you.';
