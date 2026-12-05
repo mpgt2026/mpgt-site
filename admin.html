@@ -255,19 +255,6 @@ a[style*="background:#C9A66B"]:hover,button[style*="background:#C9A66B"]:hover,a
                       </div>
                     </template>
 
-                    <template data-sc="if" value="{{ b.hasLink }}" hint-placeholder-val="{{ false }}">
-                      <div style="padding:16px;border:1px solid #E3DCCB;border-radius:4px;background:#FFFFFF;display:flex;flex-direction:column;gap:12px">
-                        <p class="lbl" style="margin:0">Client payment link</p>
-                        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px"><span style="{{ b.linkBadge }}">{{ b.linkLabel }}</span><span style="font-size:13px;color:#4A5D70">{{ b.linkExpiry }}</span></div>
-                        <template data-sc="if" value="{{ b.linkIsActive }}" hint-placeholder-val="{{ false }}">
-                          <p style="margin:0;padding:10px 12px;background:#FBF8F1;border:1px solid #E3DCCB;border-radius:2px;font-size:13px;overflow-wrap:anywhere;user-select:all">{{ b.linkUrl }}</p>
-                          <div style="display:flex;flex-wrap:wrap;gap:8px">
-                            <button type="button" onClick="{{ b.copyLink }}" style="min-height:40px;padding:0 16px;border-radius:2px;border:1px solid #D8CFBA;background:#FFFFFF;color:#102A43;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer">{{ b.copyLinkLabel }}</button>
-                            <button type="button" onClick="{{ b.cancelLink }}" style="min-height:40px;padding:0 16px;border-radius:2px;border:1px solid #E3C2BE;background:#FFFFFF;color:#8A1F18;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer">Cancel link</button>
-                          </div>
-                        </template>
-                      </div>
-                    </template>
 
                     <div>
                       <template data-sc="if" value="{{ b.showPayPick }}" hint-placeholder-val="{{ false }}">
@@ -279,7 +266,7 @@ a[style*="background:#C9A66B"]:hover,button[style*="background:#C9A66B"]:hover,a
                           <template data-sc="if" value="{{ b.hasPayQr }}" hint-placeholder-val="{{ false }}">
                             <div style="margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:12px">
                               <img src="{{ b.payQr }}" alt="QR code to send" style="width:120px;height:auto;border:1px solid #E3DCCB;border-radius:2px" loading="lazy" fetchpriority="low" decoding="async">
-                              <div style="flex:1 1 200px;min-width:0"><p style="margin:0;font-size:12.5px;line-height:1.5;color:#4A5D70">The message includes a link to this QR code. To attach the image itself, download it and send it in the chat.</p><a href="{{ b.payQr }}" download="payment-qr" target="_blank" rel="noopener" style="margin-top:8px;display:inline-flex;align-items:center;justify-content:center;min-height:40px;box-sizing:border-box;padding:0 18px;border-radius:2px;background:#C9A66B;color:#102A43;font-weight:600;font-size:12.5px">Download QR image</a></div>
+                              
                             </div>
                           </template>
                         </div>
@@ -1236,7 +1223,7 @@ noChannels: channels.length === 0,
 isOpen,
 when: fmtDate(b.date) + ', ' + fmtTime(b.time),
 quoteText: peso(b.quote),
-payChip: lkState === 'active' && b.status === 'quoted' ? 'Link ' + leftText : b.status === 'confirmed' || b.status === 'completed' ? (b.pay === 'cash' ? 'Cash on the day' : 'Paid') : b.paid ? 'Paid' : lkState === 'expired' ? 'Link expired' : '',
+payChip: b.status === 'confirmed' || b.status === 'completed' ? (b.pay === 'cash' ? 'Cash on the day' : 'Paid') : b.paid ? 'Paid' : '',
 payPref: PAYLBL[b.pay] || 'Not stated',
 payState: b.pay === 'cash' ? 'Cash on the day of the trip' : b.paid ? 'Payment received' : 'Not received yet',
 hasReceipt: !!b.receipt, rcptName: b.receiptName || 'Receipt',
