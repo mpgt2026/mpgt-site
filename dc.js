@@ -290,3 +290,19 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
 })();
+
+/* mpgt: open the "Chat with us" menu on hover (mouse devices only) */
+(function () {
+  if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  var t;
+  function menu(e) { return e.target.closest && e.target.closest('.mpgt-chat'); }
+  document.addEventListener('mouseover', function (e) {
+    var c = menu(e); if (!c) return;
+    clearTimeout(t);
+    var d = c.querySelector('details.mpgt-chat-menu'); if (d && !d.open) d.open = true;
+  });
+  document.addEventListener('mouseout', function (e) {
+    var c = menu(e); if (!c || (e.relatedTarget && c.contains(e.relatedTarget))) return;
+    t = setTimeout(function () { var d = c.querySelector('details.mpgt-chat-menu'); if (d) d.open = false; }, 350);
+  });
+})();
