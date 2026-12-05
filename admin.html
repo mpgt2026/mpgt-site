@@ -1132,10 +1132,10 @@ const SITE_URL = 'https://www.manilapampangagotaxi.com';
 const amtLine = qNum ? 'Amount: ' + rate + '\n' : '';
 const PAYTXT = {
 none: '',
-gcash: 'To secure your reservation, you may pay through GCash.\nAccount name: John Karlo Ty\n' + amtLine + 'Click the link to view the QR code: ' + SITE_URL + '/qr/gcash',
-maya: 'To secure your reservation, you may pay through Maya.\nAccount name: John Karlo Ty\n' + amtLine + 'Click the link to view the QR code: ' + SITE_URL + '/qr/maya',
+gcash: 'To secure your reservation, you may pay through GCash.\nAccount name: JO*N KA**O T.\n' + amtLine + 'Click the link to view the QR code: ' + SITE_URL + '/gcash',
+maya: 'To secure your reservation, you may pay through Maya.\nAccount name: John Karlo Ty\n' + amtLine + 'Click the link to view the QR code: ' + SITE_URL + '/maya',
 bank: 'To secure your reservation, you may pay by bank transfer.\nBank: BDO\nAccount name: Gelyn Cabingan\nAccount number: 000030166810\n' + amtLine,
-bdoqr: 'To secure your reservation, you may pay through BDO InstaPay.\nAccount name: Gelyn Cabingan\n' + amtLine + 'Click the link to view the QR code: ' + SITE_URL + '/qr/bdo',
+bdoqr: 'To secure your reservation, you may pay through BDO InstaPay.\nAccount name: Gelyn Cabingan\n' + amtLine + 'Click the link to view the QR code: ' + SITE_URL + '/bdo',
 paypal: 'To secure your reservation, you may pay through PayPal: https://paypal.me/mpgtaxi' + (qNum ? '/' + qNum + 'PHP' : '')
 };
 const payBlock = PAYTXT[payKeyNow] ? '\n\n' + PAYTXT[payKeyNow].trim() + '\nAfter paying, please send your receipt in this message.' : '';
