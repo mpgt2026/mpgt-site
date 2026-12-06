@@ -166,6 +166,19 @@
     }).catch(function () {});
   }
 
+  // ---- conversion tracking: fires once per request, only after it is saved on the server ----
+  function fireLead(rec) {
+    try {
+      var ref = String(rec && rec.ref || ''); if (!ref) return;
+      var key = 'mpgt.conv.' + ref;
+      if (lget(key)) return;            // already counted (retries, re-saves, outbox flush)
+      lset(key, '1');
+      if (!window.gtag) return;
+      var conv = window.MPGT_ADS_CONV;  // 'AW-xxxxxxxxx/label' - set in the page head
+      if (conv) window.gtag('event', 'conversion', { send_to: conv, transaction_id: ref, currency: 'PHP' });
+      window.gtag('event', 'generate_lead', { transaction_id: ref, currency: 'PHP' });
+    } catch (e) {}
+  }
   // ---- bookings ----------------------------------------------------------
   M.submitBooking = function (rec, token, file) {
     return Promise.resolve().then(function () {
@@ -179,7 +192,7 @@
     }).then(function () {
       return M.req('POST', '/rest/v1/rpc/submit_booking', { p_ref: rec.ref, p_token: token, p_data: rec });
     }).then(function (r) {
-      try { if (window.gtag) window.gtag('event', 'generate_lead', { currency: 'PHP', value: Number(rec.quote || rec.total || 0) || undefined }); } catch (e) {}
+      fireLead(rec);
       return r;
     });
   };
